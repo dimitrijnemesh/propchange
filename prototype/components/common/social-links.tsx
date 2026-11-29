@@ -1,10 +1,11 @@
 import { SOCIALS, type SocialKey } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
-import { InstagramIcon, XIcon } from "./social-icons";
+import { InstagramIcon, TelegramIcon, XIcon } from "./social-icons";
 
 export const SOCIAL_ICON: Record<SocialKey, React.ElementType> = {
   x: XIcon,
   instagram: InstagramIcon,
+  telegram: TelegramIcon,
 };
 
 /** Row of round social buttons linking straight to the official accounts (new tab). */

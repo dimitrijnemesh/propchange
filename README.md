@@ -30,7 +30,8 @@ if the trader keeps the rules, they get paid; if they break them, copying stops 
 | Landing & waitlist | https://join-propchange.vercel.app |
 | How it works | https://propchange.vercel.app/how-it-works |
 | Fees | https://propchange.vercel.app/fees |
-| Demo video | _coming with the Dev3pack submission_ |
+| Pitch deck | [Google Drive](https://drive.google.com/file/d/12FNpEjeg7JDgtMtVkxle2bfCAMK8L31m/view?usp=sharing) |
+| Telegram | [@propchange_io](https://t.me/propchange_io) |
 
 <p align="center">
   <img src="docs/before-hackathon/mobile-01-landing.jpg" alt="Landing" width="190" />

@@ -229,7 +229,7 @@ export function InvestorsSection() {
             </p>
             <div data-reveal="2" className="mt-8 flex flex-wrap gap-3">
               <a
-                href="https://propchangepitchdeck.vercel.app"
+                href="https://drive.google.com/file/d/12FNpEjeg7JDgtMtVkxle2bfCAMK8L31m/view?usp=sharing"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-hover"

@@ -58,10 +58,11 @@ export const SITE_NAV: NavSection[] = [
   },
 ];
 
-export type SocialKey = "x" | "instagram";
+export type SocialKey = "x" | "instagram" | "telegram";
 
 /** Official PropChange channels (real accounts — every icon links straight to them). */
 export const SOCIALS: { key: SocialKey; name: string; handle: string; url: string; blurb: string }[] = [
   { key: "x", name: "X (Twitter)", handle: "@propchange_io", url: "https://x.com/propchange_io", blurb: "Product news, Epoch results and live breach alerts." },
   { key: "instagram", name: "Instagram", handle: "@propchange.io", url: "https://www.instagram.com/propchange.io", blurb: "Highlights, product previews and behind-the-scenes." },
+  { key: "telegram", name: "Telegram", handle: "@propchange_io", url: "https://t.me/propchange_io", blurb: "Announcements and community chat." },
 ];
