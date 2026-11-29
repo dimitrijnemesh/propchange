@@ -162,7 +162,7 @@ PropChange is entered in the Dev3pack Global Hackathon (27–29 Nov 2026).
 - **Built before:** everything up to the tag
   [`pre-dev3pack`](https://github.com/dimitrijnemesh/propchange/tree/pre-dev3pack) — screenshots in
   [`docs/before-hackathon`](docs/before-hackathon).
-- **Built during:** every commit after the tag —
+- **Built during:** see [`HACKATHON.md`](HACKATHON.md) and [`docs/after-hackathon`](docs/after-hackathon) (before → after screenshots). Every commit after the tag —
   [compare `pre-dev3pack...main`](https://github.com/dimitrijnemesh/propchange/compare/pre-dev3pack...main). Highlights:
   - Solana devnet: Seat token + test USDC (Token-2022 with on-chain metadata), `/api/devnet` (faucet, atomic
     buy, atomic refund), Phantom via Wallet Standard, Live on devnet panel with Explorer links
