@@ -12,6 +12,10 @@ export interface DevnetConfig {
   escrowUsdcAccount: string;
   usdcMint: string;
   tokenProgram: string;
+  /** Payout wallets for a kept Epoch (trader gets `traderShare`, platform the rest). */
+  traderWallet: string;
+  platformWallet: string;
+  traderShare: number;
   seat: { slug: string; symbol: string; mint: string; supply: number; priceUsdc: number };
 }
 

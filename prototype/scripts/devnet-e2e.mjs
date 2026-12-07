@@ -31,3 +31,11 @@ console.log("        seatsLeft", s.seatsLeft, "usdc", s.usdc, "seats", s.seats);
 console.log("refund ", await post("refund"));
 s = await state();
 console.log("end     seatsLeft", s.seatsLeft, "usdc", s.usdc, "seats", s.seats);
+
+// Epoch kept: buy again → settle (Seat back to escrow, fee paid 75% trader / 25% platform)
+console.log("buy    ", await post("buy"));
+console.log("settle ", await post("settle"));
+s = await state();
+console.log("end     seatsLeft", s.seatsLeft, "usdc", s.usdc, "seats", s.seats);
+const f = await (await fetch(`${base}/api/devnet?feed=1`)).json();
+console.log("feed    inEscrow", f.inEscrow, f.events.slice(0, 4).map((e) => `${e.kind}:${e.amount}`).join(" "));
