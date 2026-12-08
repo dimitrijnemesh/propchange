@@ -2,13 +2,15 @@
 import { getWallets } from "@wallet-standard/app";
 import type { Wallet, WalletAccount } from "@wallet-standard/base";
 import { Connection, Transaction, clusterApiUrl } from "@solana/web3.js";
-import { ArrowUpRight, Check, Coins, Loader2, RotateCcw, Wallet as WalletIcon } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, Coins, Loader2, RotateCcw, Wallet as WalletIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 type State = { enabled: boolean; seatsLeft?: number; usdc?: number; seats?: number; config?: { seat: { symbol: string; mint: string; supply: number; priceUsdc: number }; usdcMint: string; escrow: string } };
-type Busy = null | "connect" | "faucet" | "buy" | "refund";
+type Busy = null | "connect" | "faucet" | "buy" | "refund" | "settle";
+type FeedEvent = { signature: string; time: number | null; kind: "buy" | "refund" | "settle" | "escrow"; amount: number };
+type Feed = { events: FeedEvent[]; inEscrow: number };
 
 const explorer = (kind: "tx" | "address", id: string) => `https://explorer.solana.com/${kind}/${id}?cluster=devnet`;
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
@@ -33,6 +35,16 @@ export function DevnetPanel() {
   const [busy, setBusy] = useState<Busy>(null);
   const [lastTx, setLastTx] = useState<{ label: string; sig: string } | null>(null);
   const [hasPhantom, setHasPhantom] = useState(true);
+  const [feed, setFeed] = useState<Feed | null>(null);
+
+  const loadFeed = useCallback(async () => {
+    try {
+      const r = await fetch("/api/devnet?feed=1", { cache: "no-store" });
+      if (r.ok) setFeed(await r.json());
+    } catch {
+      /* feed is best-effort — the panel works without it */
+    }
+  }, []);
 
   const refresh = useCallback(async (owner?: string) => {
     const r = await fetch(`/api/devnet${owner ? `?owner=${owner}` : ""}`, { cache: "no-store" });
@@ -41,8 +53,11 @@ export function DevnetPanel() {
 
   useEffect(() => {
     refresh();
+    loadFeed();
     setHasPhantom(!!findPhantom());
-  }, [refresh]);
+    const t = setInterval(loadFeed, 30_000);
+    return () => clearInterval(t);
+  }, [refresh, loadFeed]);
 
   if (!state?.enabled || !state.config) return null;
   const cfg = state.config;
@@ -94,7 +109,7 @@ export function DevnetPanel() {
     return sig;
   };
 
-  const run = async (action: "faucet" | "buy" | "refund") => {
+  const run = async (action: "faucet" | "buy" | "refund" | "settle") => {
     if (!owner) return;
     setBusy(action);
     try {
@@ -102,10 +117,17 @@ export function DevnetPanel() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Request failed");
       const sig: string = j.signature ?? (await signAndSend(j.transaction));
-      const label = action === "faucet" ? "Got 100 test USDC" : action === "buy" ? `Bought 1 ${cfg.seat.symbol}` : `Refunded ${cfg.seat.priceUsdc} dUSDC`;
+      const label =
+        action === "faucet"
+          ? "Got 100 test USDC"
+          : action === "buy"
+            ? `Bought 1 ${cfg.seat.symbol}`
+            : action === "refund"
+              ? `Refunded ${cfg.seat.priceUsdc} dUSDC`
+              : `Epoch kept · ${split(cfg.seat.priceUsdc).trader} to trader, ${split(cfg.seat.priceUsdc).platform} to platform`;
       setLastTx({ label, sig });
       toast({ kind: "success", title: label, body: `Confirmed on Solana devnet · ${short(sig)}` });
-      await refresh(owner);
+      await Promise.all([refresh(owner), loadFeed()]);
     } catch (e) {
       toast({ kind: "danger", title: "Transaction failed", body: e instanceof Error ? e.message.slice(0, 140) : undefined });
     } finally {
@@ -170,6 +192,9 @@ export function DevnetPanel() {
             <Action onClick={() => run("refund")} busy={busy === "refund"} disabled={!!busy || !(state.seats ?? 0)} icon={<RotateCcw className="size-4" />}>
               Simulate breach → refund
             </Action>
+            <Action onClick={() => run("settle")} busy={busy === "settle"} disabled={!!busy || !(state.seats ?? 0)} icon={<BadgeCheck className="size-4" />}>
+              Simulate Epoch kept → pay 75/25
+            </Action>
           </>
         )}
       </div>
@@ -190,7 +215,69 @@ export function DevnetPanel() {
           </button>
         </div>
       ) : null}
+
+      <EscrowFeed feed={feed} />
     </section>
+  );
+}
+
+/** Fee split for a kept Epoch, computed like the server (trader 75%, platform gets the remainder). */
+function split(price: number) {
+  const cents = Math.round(price * 100);
+  const trader = Math.floor((cents * 75) / 100);
+  return { trader: (trader / 100).toFixed(2), platform: ((cents - trader) / 100).toFixed(2) };
+}
+
+const KIND: Record<FeedEvent["kind"], { label: string; sign: string; tone: string }> = {
+  buy: { label: "Seat bought → escrow", sign: "+", tone: "text-text" },
+  refund: { label: "Breach · refunded", sign: "−", tone: "text-down" },
+  settle: { label: "Kept · paid 75/25", sign: "−", tone: "text-up" },
+  escrow: { label: "Escrow transfer", sign: "", tone: "text-secondary" },
+};
+
+function ago(t: number | null) {
+  if (!t) return "";
+  const s = Math.max(0, Math.round(Date.now() / 1000 - t));
+  if (s < 60) return `${s}s ago`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}
+
+/** The last real escrow movements on devnet — every row is a confirmed transaction with an Explorer link. */
+function EscrowFeed({ feed }: { feed: Feed | null }) {
+  return (
+    <div className="mt-5 border-t border-border pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-[13.5px] font-semibold">
+          <span className="live-dot" /> Escrow activity
+        </h3>
+        {feed ? <span className="text-[12px] text-secondary">In escrow <b className="tnum text-text">{feed.inEscrow.toFixed(2)}</b> dUSDC</span> : null}
+      </div>
+      {!feed ? (
+        <p className="mt-2 text-[12.5px] text-tertiary">Loading devnet events…</p>
+      ) : feed.events.length === 0 ? (
+        <p className="mt-2 text-[12.5px] text-tertiary">No escrow events yet.</p>
+      ) : (
+        <ul className="mt-2 divide-y divide-border">
+          {feed.events.slice(0, 6).map((e) => {
+            const k = KIND[e.kind];
+            return (
+              <li key={e.signature}>
+                <a href={explorer("tx", e.signature)} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-2 text-[12.5px] hover:text-primary-text">
+                  <span className="min-w-0 truncate">{k.label}</span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    {e.amount ? <span className={cn("tnum font-semibold", k.tone)}>{k.sign}{e.amount.toFixed(2)}</span> : null}
+                    <span className="w-14 text-right text-tertiary">{ago(e.time)}</span>
+                    <ArrowUpRight className="size-3.5 text-tertiary" />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
 

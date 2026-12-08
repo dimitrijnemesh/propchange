@@ -10,5 +10,8 @@
     "mint": "9ae4gCdmfLqPGYDgGU7p5jryV1zJyBWXPBwFB3TbPeUa",
     "supply": 13,
     "priceUsdc": 81.48
-  }
+  },
+  "traderWallet": "F4C2YqPPs9XRCYt2eiojkxeoWVEyW2wzGNrZ16Vzio8u",
+  "platformWallet": "6vh9yNkuGr59WQCst1zAbvWJe4TfA7uSBDvFrATRXZi",
+  "traderShare": 0.75
 }
