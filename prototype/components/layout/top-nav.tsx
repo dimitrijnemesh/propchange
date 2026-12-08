@@ -1,5 +1,5 @@
 "use client";
-import { Bell, ChevronDown, LineChart, Wallet } from "lucide-react";
+import { Bell, ChevronDown, LineChart, Wallet } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -20,6 +20,7 @@ import { Logo } from "./logo";
 import { getPhantom, shortAddress, useApp } from "./providers";
 import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu, GuestMenu } from "./account-menu";
+import { DuoWallet } from "@/components/common/duo-icons";
 import { SiteMenu } from "./site-menu";
 import { NAV_GROUPS, NavMenu } from "./nav-menu";
 import { useT } from "./i18n-provider";
@@ -54,9 +55,8 @@ function NavLinks({ onNavigate, vertical }: { onNavigate?: () => void; vertical?
   if (!vertical) {
     return (
       <>
-        {NAV_GROUPS.map((g, i) => (
+        {NAV_GROUPS.map((g) => (
           <span key={g.label} className="contents">
-            {i === 2 ? <span aria-hidden className="mx-1 h-5 w-px self-center bg-border-strong dark:bg-white/25" /> : null}
             <NavMenu group={g} active={g.items.some((it) => isActive(it.href))} />
           </span>
         ))}
@@ -102,7 +102,8 @@ export function TopNav({
   const app = useApp();
   const t = useT();
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 4);
+    // home: the hero is pinned, so the header stays transparent over it until the next sections slide up
+    const on = () => setScrolled(window.scrollY > (document.querySelector(".home-hero") ? window.innerHeight * 0.6 : 4));
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -110,30 +111,31 @@ export function TopNav({
   return (
     <header
       className={cn(
-        "site-header sticky top-0 z-30 font-display font-medium text-text transition-shadow duration-150 dark:text-white",
+        "site-header sticky top-0 z-30 font-sans font-medium text-text transition-shadow duration-150 dark:text-white",
         scrolled && "border-b border-border",
         className,
       )}
+      data-top={scrolled ? undefined : "1"}
     >
-      <div className={cn("flex h-14 items-center gap-2 sm:gap-4 md:h-16 xl:gap-6", compact ? "px-4 md:px-6" : "container-market")}>
+      <div className={cn("flex h-14 items-center gap-2 sm:gap-4 md:h-16 lg:h-[76px] xl:gap-[14px]", compact ? "px-4 md:px-6" : "container-market lg:!px-20")}>
         <Logo onBlue introTarget />
-        <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Primary">
+        <nav className="ml-[18px] hidden items-center gap-0.5 rounded-full border border-border bg-[rgba(234,237,255,0.05)] p-[5px] lg:flex" aria-label="Primary">
           <Suspense>
             <NavLinks />
           </Suspense>
         </nav>
         <div className="flex-1" />
         {/* Full search bar shrinks to the space left (long languages, logged-in controls); icon below 1440px. */}
-        <div className="hidden min-w-[180px] max-w-[420px] flex-[3] xl:block">
+        <div className="hidden w-[270px] shrink-0 xl:block">
           <NavSearch variant="field" />
         </div>
         <div className="nav-actions flex shrink-0 items-center gap-0.5 sm:gap-1 md:gap-2">
           <div className="xl:hidden">
             <NavSearch variant="icon" />
           </div>
-          <CurrencySwitcher className="hidden sm:inline-flex" />
-          <LanguageSwitcher onBlue className="hidden md:inline-flex" />
-          <ThemeToggle onBlue className="hidden md:inline-flex" />
+          <CurrencySwitcher className="hidden sm:inline-flex lg:hidden" />
+          <LanguageSwitcher onBlue className="hidden md:inline-flex lg:hidden" />
+          <ThemeToggle onBlue className="hidden md:inline-flex lg:hidden" />
           {app.loggedIn ? (
             <LoggedIn notifications={notifications} />
           ) : (
@@ -142,14 +144,17 @@ export function TopNav({
               <Link href="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-medium text-text hover:bg-bg-muted dark:text-white dark:hover:bg-white/10")}>
                 {t("nav.login")}
               </Link>
-              <Link href="/signup" className={cn(buttonVariants({ size: "sm" }), "font-medium dark:bg-white dark:text-primary dark:hover:bg-blue-50 dark:active:bg-blue-100")}>
+              <Link href="/signup" className={cn(buttonVariants({ size: "sm" }), "font-medium dark:hover:bg-blue-50 dark:active:bg-blue-100")}>
                 {t("nav.signup")}
               </Link>
             </div>
             <GuestMenu />
             </>
           )}
-          <SiteMenu />
+          {/* desktop + signed in: the ☰ menu is not in the mock (theme, language, currency live in the account menu) */}
+          <div className={app.loggedIn ? "lg:hidden" : undefined}>
+            <SiteMenu />
+          </div>
         </div>
       </div>
     </header>
@@ -176,9 +181,8 @@ function LoggedIn({ notifications }: { notifications: Notification[] }) {
         </Link>
       ) : (
         <Button
-          variant="outline"
           size="sm"
-          className="hidden bg-transparent font-medium md:inline-flex dark:border-white/30 dark:text-white dark:hover:bg-white/10"
+          className="hidden h-11 gap-2 rounded-full px-5 text-[15px] font-semibold md:inline-flex"
           loading={connecting}
           onClick={async () => {
             setConnecting(true);
@@ -187,14 +191,14 @@ function LoggedIn({ notifications }: { notifications: Notification[] }) {
             if (addr) toast({ kind: "success", title: "Wallet connected", body: `${getPhantom() ? "Phantom" : "Demo wallet"} · ${shortAddress(addr)}` });
           }}
         >
-          {!connecting ? <Wallet strokeWidth={1.75} /> : null}
+          {!connecting ? <DuoWallet className="size-[18px]" /> : null}
           {t("nav.connectWallet")}
         </Button>
       )}
       <Dropdown>
         <DropdownTrigger
           aria-label={`Notifications (${unread} unread)`}
-          className="relative inline-flex size-9 items-center justify-center rounded-full text-text hover:bg-bg-muted dark:text-white dark:hover:bg-white/10"
+          className="relative inline-flex size-9 items-center justify-center rounded-full text-text hover:bg-bg-muted lg:hidden dark:text-white dark:hover:bg-white/10"
         >
           <Bell className="size-[18px]" strokeWidth={1.75} />
           {unread ? (
@@ -231,7 +235,7 @@ function LoggedIn({ notifications }: { notifications: Notification[] }) {
           </div>
         </DropdownContent>
       </Dropdown>
-      <AccountMenu />
+      <AccountMenu unread={unread} />
     </>
   );
 }

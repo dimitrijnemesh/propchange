@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gift, Percent, UserPlus } from "lucide-react";
+import { Gift, Percent, UserPlus } from "@/components/common/icons";
 import { ReferralLink } from "@/components/app/referral-link";
 import { PageHeader } from "@/components/layout/page-header";
 import { daysAgoLabel } from "@/mock/nav";
@@ -33,11 +33,11 @@ export default function ReferralPage() {
             ].map(([l, v]) => (
               <div key={l} className="bg-surface p-4">
                 <dt className="text-[12.5px] text-tertiary">{l}</dt>
-                <dd className="tnum mt-1 text-[24px] font-bold">{v}</dd>
+                <dd className="tnum mt-1 text-[24px] font-display font-medium tracking-[-0.02em]">{v}</dd>
               </div>
             ))}
           </dl>
-          <section className="rounded-[22px] border border-border bg-surface">
+          <section className="rounded-[20px] border border-border bg-surface">
             <h2 className="border-b border-border px-5 py-3 font-semibold">Your referrals</h2>
             <div className="scroll-thin overflow-x-auto">
               <table className="w-full min-w-[520px] text-sm">
@@ -64,7 +64,7 @@ export default function ReferralPage() {
           </section>
         </div>
         <aside className="space-y-6">
-          <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+          <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
             <h2 className="mb-3 font-semibold">Invite friends</h2>
             <ReferralLink code="SAMR-7XK2" />
           </section>

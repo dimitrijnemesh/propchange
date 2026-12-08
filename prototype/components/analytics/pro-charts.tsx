@@ -73,7 +73,7 @@ export function BenchmarkScatter({ data, beta, intercept, height = 280 }: { data
           </ScatterChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-1 text-center text-[11.5px] text-tertiary">BTC daily return →</p>
+      <p className="mt-1 text-center text-[12px] text-tertiary">BTC daily return →</p>
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function RollingPanes({ data }: { data: NavPoint[] }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-1 border-t border-border pt-1 text-[11px] font-medium uppercase tracking-[0.1em] text-tertiary">Volatility (ann.)</div>
+      <div className="mt-1 border-t border-border pt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-tertiary">Volatility (ann.)</div>
       <div className="h-[110px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={rows} syncId="rolling" margin={{ top: 4, right: 0, left: 0, bottom: 0 }} onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
@@ -201,7 +201,7 @@ export function WeekdayBars({ data, height = 200 }: { data: NavPoint[]; height?:
         </ResponsiveContainer>
       </div>
       <div className="mr-[58px] border-t border-border pt-2">
-        <div className="mb-1 text-[11px] font-medium uppercase tracking-[0.1em] text-tertiary">Share of up days</div>
+        <div className="mb-1 text-[12px] font-medium uppercase tracking-[0.1em] text-tertiary">Share of up days</div>
         <div className="grid grid-cols-7 text-center">
           {rows.map((r) => (
             <div key={r.day} className="tnum font-mono text-[12px] font-semibold">

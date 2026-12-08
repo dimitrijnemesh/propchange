@@ -1,6 +1,6 @@
 "use client";
 import * as D from "@radix-ui/react-dialog";
-import { LayoutGrid, Rows3, Search, SlidersHorizontal, X } from "lucide-react";
+import { LayoutGrid, Rows3, Search, SlidersHorizontal, X } from "@/components/common/icons";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";

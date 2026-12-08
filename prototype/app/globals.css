@@ -1,45 +1,53 @@
 @import "tailwindcss";
+/* build output and font binaries are not source — keep Tailwind from scanning them for class names */
+@source not "../.next-prod";
+@source not "./fonts";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- Design tokens (FRONTEND_DESIGN §3) ---------- */
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #f7f8fa;
-  --bg-muted: #eff1f4;
+  /* v2 · Periwinkle Night — light theme (design-research/README-v2.md §2.1) */
+  --bg: #f7f8fd;
+  --bg-subtle: #f0f2fa;
+  --bg-muted: #e8ebf7;
   --surface: #ffffff;
-  --border: #e6e8ec;
-  --border-strong: #d3d6dc;
-  --text: #131417;
-  --text-secondary: #5c606a;
-  --text-tertiary: #6f737c;
-  --text-disabled: #9a9ea6;
-  --primary: #2962ff;
-  --primary-hover: #1e53e5;
-  --primary-active: #1848cc;
-  --primary-text: #1e53e5;
-  --primary-soft: #edf2ff;
-  --primary-soft-text: #1e53e5;
+  --border: rgba(22, 28, 71, 0.1);
+  --border-strong: rgba(22, 28, 71, 0.18);
+  --text: #161c47;
+  --text-secondary: #59618c;
+  --text-tertiary: #6b7299;
+  --text-disabled: #9aa0c0;
+  --primary: #161c47;
+  --primary-hover: #242c63;
+  --primary-active: #0f1435;
+  --primary-text: #2e4fd6;
+  --primary-soft: #e4e9fb;
+  --primary-soft-text: #2e4fd6;
   --on-primary: #ffffff;
-  /* Light mode stays in one cool family (no green/red/violet/yellow):
-     gains & "kept" = brand blue, losses & breaches = slate, cautions = sky. */
-  --success: #1e53e5;
-  --success-soft: #edf2ff;
-  --danger: #4d5566;
-  --danger-soft: #f0f1f4;
-  --warning: #0a6c94;
-  --warning-soft: #e6f3f9;
-  --overlay: rgba(19, 20, 23, 0.48);
-  --focus-ring: rgba(41, 98, 255, 0.4);
-  --shadow-sm: 0 1px 2px rgba(19, 20, 23, 0.04), 0 2px 8px rgba(19, 20, 23, 0.04);
-  --shadow-md: 0 10px 28px rgba(19, 20, 23, 0.1), 0 2px 6px rgba(19, 20, 23, 0.05);
+  --accent: #9fb0f2;
+  --on-accent: #161c47;
+  --success: #0b7a4f;
+  --success-soft: rgba(11, 122, 79, 0.1);
+  --danger: #c42f41;
+  --danger-soft: rgba(196, 47, 65, 0.1);
+  --warning: #9e5408;
+  --warning-soft: rgba(158, 84, 8, 0.1);
+  --overlay: rgba(22, 28, 71, 0.48);
+  --focus-ring: rgba(46, 79, 214, 0.4);
+  --shadow-sm: none;
+  --shadow-md: 0 12px 32px rgba(22, 28, 71, 0.12), 0 2px 6px rgba(22, 28, 71, 0.06);
 
-  --nav-bg: #2962ff;
-  --chart-nav: #2962ff;
-  --chart-follower: #94b0ff;
-  --chart-bench: #9a9ea6;
+  --nav-bg: #2e4fd6;
+  --chart-nav: #3f5bd8;
+  --chart-follower: #1e95ae;
+  --chart-bench: #7a81a8;
+  --chart-1: #1e95ae;
+  --chart-2: #9c7a0e;
+  --chart-3: #3f5bd8;
+  --chart-4: #d97a1e;
+  --chart-5: #b8489f;
 
-  /* gain/loss convention — swapped by [data-updown="red-up"] */
   --up: var(--success);
   --up-soft: var(--success-soft);
   --down: var(--danger);
@@ -47,36 +55,54 @@
 }
 
 .dark {
-  /* Exchange-grade neutral blacks (Binance / Bybit / TradingView); blue is reserved for accents. */
-  --bg: #0a0a0c;
-  --bg-subtle: #131417;
-  --bg-muted: #1c1d21;
-  --surface: #131417;
-  --border: #232429;
-  --border-strong: #2f3137;
-  --text: #eaecef;
-  --text-secondary: #9a9ea8;
-  --text-tertiary: #767a85;
-  --text-disabled: #52555d;
-  --primary: #3861fb;
-  --primary-hover: #4b6fff;
-  --primary-active: #2a4fe0;
-  --primary-text: #5b7fff;
-  --primary-soft: rgba(56, 97, 251, 0.14);
-  --primary-soft-text: #8fa8fc;
-  --success: #22c38e;
-  --success-soft: rgba(34, 195, 142, 0.12);
-  --danger: #f6555a;
-  --danger-soft: rgba(246, 85, 90, 0.12);
-  --warning: #f5a524;
-  --warning-soft: rgba(245, 165, 36, 0.12);
-  --overlay: rgba(0, 0, 0, 0.64);
+  /* v2 · Periwinkle Night — dark theme */
+  --bg: #07081a;
+  --bg-subtle: #0f1020;
+  --bg-muted: #14162b;
+  --surface: #0f1020;
+  --border: rgba(203, 208, 235, 0.1);
+  --border-strong: rgba(203, 208, 235, 0.18);
+  --text: #eaedff;
+  --text-secondary: #9ba2c7;
+  --text-tertiary: #7d84a8;
+  --text-disabled: #4d5272;
+  --primary: #9fb0f2;
+  --primary-hover: #b3c1f6;
+  --primary-active: #8c9fea;
+  --primary-text: #8fa3ff;
+  --primary-soft: rgba(159, 176, 242, 0.14);
+  --primary-soft-text: #b3c1f6;
+  --on-primary: #161c47;
+  --accent: #9fb0f2;
+  --on-accent: #161c47;
+  --success: #3ddc97;
+  --success-soft: rgba(61, 220, 151, 0.12);
+  --danger: #ff6b7a;
+  --danger-soft: rgba(255, 107, 122, 0.12);
+  --warning: #ffb36b;
+  --warning-soft: rgba(255, 179, 107, 0.12);
+  --overlay: rgba(3, 4, 14, 0.7);
+  --focus-ring: rgba(159, 176, 242, 0.5);
   --shadow-sm: none;
-  --shadow-md: none;
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
 
-  --nav-bg: #2a4fe0;
-  --chart-nav: #5b7fff;
-  --chart-bench: #767a85;
+  --nav-bg: #8fa3ff;
+  --chart-nav: #9fb0f2;
+  --chart-follower: #5fd0e6;
+  --chart-bench: #7d84a8;
+  --chart-1: #9fb0f2;
+  --chart-2: #ffb36b;
+  --chart-3: #e58fd0;
+  --chart-4: #f2d06b;
+  --chart-5: #5fd0e6;
+}
+
+/* colour-blind mode (Settings): rise/fall become blue/grey; arrows ▲▼ carry the meaning too */
+[data-cvd="on"] {
+  --up: #3b63ff;
+  --up-soft: rgba(59, 99, 255, 0.12);
+  --down: #8a90a6;
+  --down-soft: rgba(138, 144, 166, 0.14);
 }
 
 [data-updown="red-up"] {
@@ -116,63 +142,77 @@
   --color-down-soft: var(--down-soft);
   --color-overlay: var(--overlay);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-pc-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-pc-mono), ui-monospace, monospace;
+  --font-mono-cond: var(--font-pc-mono-cond), var(--font-pc-mono), ui-monospace, monospace;
+  --font-display: var(--font-pc-display), var(--font-pc-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-nav: var(--nav-bg);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
+  /* v2 radii: 12 fields/chips · 20 cards/panels · 28 promo · 999 pills */
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
 
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
 }
 
 @theme {
-  --color-blue-50: #eef2ff;
-  --color-blue-100: #dce4fe;
-  --color-blue-200: #bacafd;
-  --color-blue-300: #8fa8fc;
-  --color-blue-400: #5b7fff;
-  --color-blue-500: #3861fb;
-  --color-blue-600: #2a4fe0;
-  --color-blue-700: #213fb8;
-  --color-blue-800: #1b338f;
-  --color-blue-900: #152766;
+  --color-blue-50: #eef1fc;
+  --color-blue-100: #e4e9fb;
+  --color-blue-200: #c9d2f7;
+  --color-blue-300: #b3c1f6;
+  --color-blue-400: #9fb0f2;
+  --color-blue-500: #8c9fea;
+  --color-blue-600: #5b7cff;
+  --color-blue-700: #2e4fd6;
+  --color-blue-800: #222b66;
+  --color-blue-900: #161c47;
 }
 
 /* ---------- Typography utilities (§4) ---------- */
+/* v2 type scale (README-v2 §2.3) */
 @utility text-display {
-  font-size: 34px;
-  line-height: 42px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 0.98;
+  font-weight: 600;
   letter-spacing: -0.02em;
   @media (width >= 768px) {
-    font-size: 48px;
-    line-height: 56px;
+    font-size: 80px;
   }
 }
 @utility text-h1 {
-  font-size: 26px;
-  line-height: 34px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   @media (width >= 768px) {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 36px;
   }
 }
 @utility text-h2 {
+  font-family: var(--font-display);
   font-size: 24px;
-  line-height: 32px;
+  line-height: 1.2;
   font-weight: 600;
+  @media (width >= 768px) {
+    font-size: 28px;
+  }
 }
 @utility text-h3 {
   font-size: 18px;
-  line-height: 26px;
+  line-height: 1.3;
   font-weight: 600;
+  @media (width >= 768px) {
+    font-size: 22px;
+  }
 }
 @utility text-body-lg {
   font-size: 16px;
@@ -188,10 +228,13 @@
   font-weight: 500;
 }
 @utility text-metric-xl {
-  font-size: 28px;
+  /* v2 num-l: PC Display 500 (README-v2 §2.3) */
+  font-family: var(--font-display);
+  font-size: 30px;
   line-height: 36px;
-  font-weight: 700;
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum" 1;
   @media (width >= 768px) {
     font-size: 32px;
     line-height: 40px;
@@ -201,10 +244,10 @@
   font-size: 20px;
   line-height: 28px;
   font-weight: 600;
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-feature-settings: "tnum" 1;
 }
 @utility tnum {
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-feature-settings: "tnum" 1;
 }
 @utility container-market {
   width: 100%;
@@ -244,7 +287,7 @@ body {
   font-size: 14px;
   /* unitless, so large text that wraps never overlaps (14px → 20px, 40px → 57px) */
   line-height: 1.43;
-  -webkit-font-smoothing: antialiased;
+  /* v2: default smoothing, as in the design mock (antialiased rendered every weight thinner on macOS) */
 }
 /* In the base layer so Tailwind border-color utilities (e.g. border-white/30) can override it. */
 @layer base {
@@ -481,7 +524,7 @@ html:not(.intro-done) [data-intro-target] {
   --marquee-energy: 0;
   /* Light mode: frosted white glass with a faint blue tint and blue text. */
   background:
-    linear-gradient(90deg, rgba(41, 98, 255, 0.05) 0%, rgba(41, 98, 255, 0.13) 50%, rgba(41, 98, 255, 0.05) 100%),
+    linear-gradient(90deg, rgba(91, 124, 255, 0.05) 0%, rgba(91, 124, 255, 0.13) 50%, rgba(91, 124, 255, 0.05) 100%),
     linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45));
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
@@ -561,12 +604,12 @@ html:not(.intro-done) [data-intro-target] {
 /* ---------- Light-mode polish ---------- */
 .hero-light {
   background:
-    radial-gradient(55% 70% at 88% 8%, rgba(41, 98, 255, 0.16), transparent 70%),
+    radial-gradient(55% 70% at 88% 8%, rgba(91, 124, 255, 0.16), transparent 70%),
     radial-gradient(45% 60% at 0% 100%, rgba(143, 168, 252, 0.2), transparent 70%),
     linear-gradient(180deg, #f2f5ff 0%, #ffffff 85%);
 }
 .hero-dots {
-  background-image: radial-gradient(rgba(41, 98, 255, 0.14) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(91, 124, 255, 0.14) 1px, transparent 1.2px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(70% 60% at 75% 30%, #000 20%, transparent 75%);
   mask-image: radial-gradient(70% 60% at 75% 30%, #000 20%, transparent 75%);
@@ -589,9 +632,9 @@ html:not(.dark) .lift:hover {
 
 /* ---------- Hero background artwork (components/marketing/hero-art.tsx) ---------- */
 .hero-art {
-  --hero-art-a: rgba(41, 98, 255, 0.1);
+  --hero-art-a: rgba(91, 124, 255, 0.1);
   --hero-art-b: rgba(143, 168, 252, 0.03);
-  --hero-art-line: #2962ff;
+  --hero-art-line: #3f5bd8;
   --hero-art-strength: 0.42;
   --hero-art-glow: 0.35;
   --hero-art-mark: 0.55;
@@ -600,9 +643,9 @@ html:not(.dark) .lift:hover {
   mask-image: linear-gradient(to left, #000 56%, rgba(0, 0, 0, 0.4) 68%, transparent 82%);
 }
 .dark .hero-art {
-  --hero-art-a: rgba(56, 97, 251, 0.32);
+  --hero-art-a: rgba(91, 124, 255, 0.32);
   --hero-art-b: rgba(21, 39, 102, 0.18);
-  --hero-art-line: #5b7fff;
+  --hero-art-line: #9fb0f2;
   --hero-art-strength: 0.7;
   --hero-art-glow: 0.75;
   --hero-art-mark: 0.8;
@@ -663,15 +706,14 @@ html:not(.dark) .lift:hover {
 /* ---------- Flagship market banner (components/market/market-banner.tsx) ---------- */
 .market-banner {
   background:
-    radial-gradient(55% 130% at 88% 0%, rgba(41, 98, 255, 0.6), transparent 62%),
-    radial-gradient(45% 110% at 0% 100%, rgba(91, 127, 255, 0.28), transparent 60%),
-    linear-gradient(135deg, #0b1230 0%, #152766 55%, #1b338f 100%);
+    radial-gradient(55% 130% at 88% 0%, rgba(159, 176, 242, 0.35), transparent 62%),
+    linear-gradient(135deg, #0f1435 0%, #161c47 55%, #222b66 100%);
   box-shadow: 0 18px 40px -18px rgba(21, 39, 102, 0.55);
 }
 .dark .market-banner {
   background:
-    radial-gradient(50% 120% at 90% 0%, rgba(56, 97, 251, 0.28), transparent 62%),
-    linear-gradient(135deg, #111216 0%, #15161b 60%, #191b22 100%);
+    radial-gradient(50% 120% at 90% 0%, rgba(159, 176, 242, 0.18), transparent 62%),
+    linear-gradient(135deg, #0f1020 0%, #121429 60%, #161936 100%);
   /* inset ring follows the rounded corners (outline does not everywhere) */
   box-shadow: inset 0 0 0 1px var(--border);
 }
@@ -720,7 +762,7 @@ html:not(.dark) .lift:hover {
   --header-ring: #ffffff;
 }
 .dark {
-  --header-ring: #131417;
+  --header-ring: #0f1020;
 }
 /* Frosted glass navbar: same color as the page, content scrolling underneath shows through, blurred. */
 .site-header {
@@ -747,13 +789,13 @@ html:not(.dark) .lift:hover {
 }
 /* Light mode: blue glass CTA + white frosted secondary. */
 .btn-glass {
-  background: linear-gradient(135deg, rgba(41, 98, 255, 0.92) 0%, rgba(30, 83, 229, 0.82) 100%);
+  background: linear-gradient(135deg, rgba(91, 124, 255, 0.92) 0%, rgba(30, 83, 229, 0.82) 100%);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #fff;
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
   box-shadow:
-    0 10px 28px -12px rgba(41, 98, 255, 0.7),
+    0 10px 28px -12px rgba(91, 124, 255, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition:
     background 200ms ease-out,
@@ -761,9 +803,9 @@ html:not(.dark) .lift:hover {
     transform 200ms ease-out;
 }
 .btn-glass:hover {
-  background: linear-gradient(135deg, rgba(41, 98, 255, 1) 0%, rgba(30, 83, 229, 0.92) 100%);
+  background: linear-gradient(135deg, rgba(91, 124, 255, 1) 0%, rgba(30, 83, 229, 0.92) 100%);
   box-shadow:
-    0 14px 32px -12px rgba(41, 98, 255, 0.85),
+    0 14px 32px -12px rgba(91, 124, 255, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transform: translateY(-1px);
 }
@@ -780,17 +822,17 @@ html:not(.dark) .lift:hover {
 }
 .btn-glass-ghost:hover {
   background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(41, 98, 255, 0.3);
+  border-color: rgba(91, 124, 255, 0.3);
 }
 /* Primary CTA as frosted blue glass with a soft glow. */
 .dark .btn-glass {
-  background: linear-gradient(135deg, rgba(91, 127, 255, 0.45) 0%, rgba(56, 97, 251, 0.18) 100%);
+  background: linear-gradient(135deg, rgba(91, 127, 255, 0.45) 0%, rgba(91, 124, 255, 0.18) 100%);
   border: 1px solid rgba(143, 168, 252, 0.42);
   color: #fff;
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
   box-shadow:
-    0 10px 30px -10px rgba(56, 97, 251, 0.75),
+    0 10px 30px -10px rgba(91, 124, 255, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition:
     background 200ms ease-out,
@@ -799,7 +841,7 @@ html:not(.dark) .lift:hover {
     transform 200ms ease-out;
 }
 .dark .btn-glass:hover {
-  background: linear-gradient(135deg, rgba(91, 127, 255, 0.62) 0%, rgba(56, 97, 251, 0.3) 100%);
+  background: linear-gradient(135deg, rgba(91, 127, 255, 0.62) 0%, rgba(91, 124, 255, 0.3) 100%);
   border-color: rgba(186, 202, 253, 0.6);
   box-shadow:
     0 14px 36px -10px rgba(91, 127, 255, 0.9),
@@ -870,18 +912,18 @@ html:not(.dark) .lift:hover {
 /* Light: white frost + blue logo (lands on the light navbar). Dark: navy frost + white logo. */
 .intro-bg {
   background:
-    radial-gradient(55% 45% at 50% 48%, rgba(41, 98, 255, 0.14) 0%, transparent 70%),
+    radial-gradient(55% 45% at 50% 48%, rgba(91, 124, 255, 0.14) 0%, transparent 70%),
     rgba(255, 255, 255, 0.62);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   backdrop-filter: blur(28px) saturate(150%);
 }
 .dark .intro-bg {
   background:
-    radial-gradient(55% 45% at 50% 48%, rgba(56, 97, 251, 0.22) 0%, transparent 70%),
+    radial-gradient(55% 45% at 50% 48%, rgba(91, 124, 255, 0.22) 0%, transparent 70%),
     rgba(10, 10, 12, 0.66);
 }
 :root {
-  --intro-ink: #2962ff;
+  --intro-ink: #2e4fd6;
   --intro-text: #0f1729;
 }
 .dark {
@@ -933,12 +975,12 @@ html:not(.dark) .lift:hover {
 
 .recharts-cartesian-axis-tick-value,
 .recharts-cartesian-axis-tick-value tspan {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px;
+  font-family: var(--font-pc-mono), ui-monospace, monospace;
+  font-size: 12px;
   fill: var(--text-tertiary);
 }
 .recharts-reference-line-label {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-pc-mono), ui-monospace, monospace;
 }
 
 /* ---------- Bottom status bar (components/layout/status-bar.tsx) ---------- */
@@ -1330,7 +1372,7 @@ html:not(.dark) .home-hero {
   -webkit-mask-image: radial-gradient(75% 70% at 60% 45%, #000 20%, transparent 80%);
   mask-image: radial-gradient(75% 70% at 60% 45%, #000 20%, transparent 80%);
 }
-:root { --hero-bg-grid: rgba(59, 99, 255, 0.09); }
+:root { --hero-bg-grid: rgba(91, 124, 255, 0.09); }
 html.dark { --hero-bg-grid: rgba(120, 145, 255, 0.08); }
 .hero-grid {
   background-image:
@@ -1342,16 +1384,16 @@ html.dark { --hero-bg-grid: rgba(120, 145, 255, 0.08); }
   -webkit-mask-image: radial-gradient(60% 90% at 50% 100%, #000 30%, transparent 75%);
   mask-image: radial-gradient(60% 90% at 50% 100%, #000 30%, transparent 75%);
 }
-:root { --hero-glow-a: rgba(59, 99, 255, 0.22); --hero-glow-b: rgba(59, 99, 255, 0.08); --hero-grid-line: rgba(59, 99, 255, 0.18); }
-html.dark { --hero-glow-a: rgba(59, 99, 255, 0.34); --hero-glow-b: rgba(59, 99, 255, 0.1); --hero-grid-line: rgba(110, 140, 255, 0.16); }
+:root { --hero-glow-a: rgba(91, 124, 255, 0.22); --hero-glow-b: rgba(91, 124, 255, 0.08); --hero-grid-line: rgba(91, 124, 255, 0.18); }
+html.dark { --hero-glow-a: rgba(91, 124, 255, 0.34); --hero-glow-b: rgba(91, 124, 255, 0.1); --hero-grid-line: rgba(110, 140, 255, 0.16); }
 @keyframes hero-item-float {
   0%, 100% { transform: translateY(0) rotate(-3deg); }
   50% { transform: translateY(-16px) rotate(3deg); }
 }
-.hero-item { animation: hero-item-float 6s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(59, 99, 255, 0.14)); }
+.hero-item { animation: hero-item-float 6s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(91, 124, 255, 0.14)); }
 html.dark .hero-item { filter: drop-shadow(0 18px 24px rgba(20, 40, 140, 0.35)); }
 /* 3D seat shadow: soft and light on white, deep blue on dark */
-.seat-shadow { filter: drop-shadow(0 16px 22px rgba(59, 99, 255, 0.16)) brightness(1.12) saturate(0.82); }
+.seat-shadow { filter: drop-shadow(0 16px 22px rgba(91, 124, 255, 0.16)) brightness(1.12) saturate(0.82); }
 html.dark .seat-shadow { filter: drop-shadow(0 30px 50px rgba(20, 40, 140, 0.45)); }
 @media (prefers-reduced-motion: reduce) { .hero-item { animation: none; } }
 
@@ -1399,8 +1441,8 @@ html.dark .seat-shadow { filter: drop-shadow(0 30px 50px rgba(20, 40, 140, 0.45)
 /* blue CTA banner */
 .cta-banner {
   background:
-    radial-gradient(60% 90% at 85% 50%, rgba(255, 255, 255, 0.22), transparent 60%),
-    linear-gradient(120deg, #2848e6 0%, #3b63ff 55%, #5a7dff 100%);
+    radial-gradient(60% 90% at 85% 50%, rgba(159, 176, 242, 0.3), transparent 60%),
+    linear-gradient(120deg, #161c47 0%, #222b66 60%, #2e3a80 100%);
 }
 .cta-grid {
   background-image:
@@ -1440,7 +1482,7 @@ html.dark .seat-shadow { filter: drop-shadow(0 30px 50px rgba(20, 40, 140, 0.45)
 }
 /* the blue of the facts panel / CTA banner, as text */
 .brand-text-gradient {
-  background: linear-gradient(110deg, #2848e6 0%, #3b63ff 50%, #5a7dff 100%);
+  background: linear-gradient(110deg, #5b7cff 0%, #3b63ff 50%, #5a7dff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1459,3 +1501,48 @@ html.dark .seat-shadow { filter: drop-shadow(0 30px 50px rgba(20, 40, 140, 0.45)
 @keyframes row-loader { from { width: 0; } to { width: 100%; } }
 .row-loader { animation: row-loader 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 @media (prefers-reduced-motion: reduce) { .row-loader { animation: none; width: 100%; } }
+
+/* ---- v2 hero per mock (design-research/v2-preview/build-home.js): one deep radial glow, no grid, deep seat shadow ---- */
+html.dark .home-hero { background: radial-gradient(55% 60% at 72% 38%, #1b2366 0%, #07081a 62%); }
+html:not(.dark) .home-hero { background: radial-gradient(55% 60% at 72% 38%, #dfe5fb 0%, #f7f8fd 62%); }
+.home-hero .hero-grid,
+.home-hero .hero-bg-grid { display: none; }
+html.dark { --hero-glow-a: rgba(91, 124, 255, 0.16); --hero-glow-b: rgba(91, 124, 255, 0.05); }
+:root { --hero-glow-a: rgba(159, 176, 242, 0.28); --hero-glow-b: rgba(159, 176, 242, 0.1); }
+html.dark .seat-shadow { filter: drop-shadow(0 40px 60px rgba(30, 45, 170, 0.55)); }
+.seat-shadow { filter: drop-shadow(0 30px 44px rgba(46, 79, 214, 0.22)); }
+html.dark .hero-live-card { background: rgba(18, 19, 40, 0.86); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+
+/* ---- v2 header: navy glass (was neutral black); on the home page it is transparent at the top so the hero
+   glow runs under it, as in the mock ---- */
+.site-header { background: rgba(247, 248, 253, 0.72); }
+.dark .site-header { background: rgba(7, 8, 26, 0.66); }
+body:has(.home-hero) .site-header[data-top="1"] { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.dark body:has(.home-hero) { background: radial-gradient(55% 60% at 72% 42%, #1b2366 0%, #07081a 62%) fixed no-repeat, #07081a; }
+html:not(.dark) body:has(.home-hero) { background: radial-gradient(55% 60% at 72% 42%, #dfe5fb 0%, #f7f8fd 62%) fixed no-repeat, #f7f8fd; }
+html.dark .home-hero,
+html:not(.dark) .home-hero { background: transparent; }
+/* the page-level glow above replaces the hero's own glow layer, which ended in a hard line under the header */
+.home-hero .hero-glow { display: none; }
+
+/* ---- v2 hero, desktop = the 1440 mock: 684px under a 76px header (760 total), glow centred at 38% of that ---- */
+@media (min-width: 1024px) {
+  /* exactly the mock's .hero: 760px tall, pulled up under the 76px header, its own radial background, so the
+     screen-blended floor grid inside it lifts the whole first screen the same way */
+  .home-hero { min-height: 0; height: 760px; margin-top: -76px; padding-top: 76px; top: 0 !important; align-items: flex-start; }
+  html.dark .home-hero { background: radial-gradient(55% 60% at 72% 38%, #1b2366 0%, #07081a 62%) !important; }
+  html:not(.dark) .home-hero { background: radial-gradient(55% 60% at 72% 38%, #dfe5fb 0%, #f7f8fd 62%) !important; }
+  html.dark body:has(.home-hero), html:not(.dark) body:has(.home-hero) { background: var(--bg); }
+}
+/* event cards float straight up and down (the mock's cards are level, not tilted) */
+@keyframes hero-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero-float { animation: hero-float 6.5s ease-in-out infinite; }
+html.dark .hero-live-card { background: rgba(18, 19, 40, 0.86); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+@media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }
+/* v2 header search = mock: transparent pill with a hairline */
+.nav-search-field { background: transparent !important; }
+/* mock: no shadow from the next section onto the facts row */
+@media (min-width: 1024px) { .home-overlay, html:not(.dark) .home-overlay { box-shadow: none; } }
+
+/* v2 icons: duo style everywhere (22% fill under the 1.75 stroke) — README-v2 §2.7 */
+:root { --pc-duo: 0.22; }

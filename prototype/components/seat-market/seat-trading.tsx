@@ -1,5 +1,5 @@
 "use client";
-import { Check, Loader2, Minus, PauseCircle, Plus, Wallet, X } from "lucide-react";
+import { Check, Loader2, Minus, PauseCircle, Plus, Wallet, X } from "@/components/common/icons";
 import { useMemo, useState } from "react";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { SolanaBadge } from "@/components/common/solana-mark";
@@ -173,13 +173,13 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
   return (
     /* phone: chart → trade panel → book/trades; desktop: chart + book left, panel column right */
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr]">
-      <section className="min-w-0 rounded-[22px] border border-border bg-surface p-4 shadow-sm md:p-5 lg:col-start-1 lg:row-start-1">
+      <section className="min-w-0 rounded-[20px] border border-border bg-surface p-4 shadow-sm md:p-5 lg:col-start-1 lg:row-start-1">
         <SeatChart data={token.chart} />
       </section>
 
       <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-fit">
         {/* trade panel */}
-        <section className="rounded-[22px] border border-border bg-surface">
+        <section className="rounded-[20px] border border-border bg-surface">
           <div className="grid grid-cols-3 gap-1 border-b border-border p-1.5" role="tablist" aria-label="Trade">
             {(["mint", "buy", "sell"] as const).map((k) => (
               <button
@@ -196,7 +196,7 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
                   "h-9 rounded-md text-[13.5px] font-semibold transition-colors",
                   tab === k
                     ? k === "sell"
-                      ? "bg-[var(--down)] text-white"
+                      ? "bg-[var(--down)] text-bg"
                       : "bg-primary text-on-primary"
                     : "text-secondary hover:bg-bg-subtle hover:text-text",
                 )}
@@ -254,7 +254,7 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
                   min="0.01"
                   value={limit}
                   onChange={(e) => setLimit(Number(e.target.value) || 0)}
-                  className="tnum h-10 w-full rounded-md border border-transparent bg-bg-subtle px-3 font-mono text-[14px] outline-none focus:border-primary"
+                  className="tnum h-11 w-full rounded-[12px] border border-border-strong bg-bg dark:bg-[rgba(234,237,255,0.04)] px-3 font-mono text-[14px] outline-none focus:border-primary"
                 />
               </label>
             ) : null}
@@ -313,8 +313,8 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
               onClick={gate.guard(submit)}
               disabled={phase !== "idle" || (app.loggedIn && app.walletConnected && blocked)}
               className={cn(
-                "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg text-[14.5px] font-semibold text-white transition-colors disabled:opacity-50",
-                tab === "sell" ? "bg-[var(--down)] hover:opacity-90" : "bg-primary hover:bg-primary-hover",
+                "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full text-[15px] font-semibold transition-colors disabled:opacity-50",
+                tab === "sell" ? "bg-[var(--down)] text-bg hover:opacity-90" : "bg-primary text-on-primary hover:bg-primary-hover",
               )}
             >
               {phase !== "idle" ? <Loader2 className="size-4 animate-spin" /> : app.loggedIn && !app.walletConnected ? <Wallet className="size-4" /> : null}
@@ -331,7 +331,7 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
         </section>
 
         {/* holdings */}
-        <section className="rounded-[22px] border border-border bg-surface p-4 shadow-sm">
+        <section className="rounded-[20px] border border-border bg-surface p-4 shadow-sm">
           <h2 className="flex items-center gap-2 text-[14px] font-semibold">
             <SeatIcon className="size-4 text-primary-text" strokeWidth={1.75} /> Your {token.symbol}
           </h2>
@@ -377,11 +377,11 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
       <div className="min-w-0 lg:col-start-1 lg:row-start-2">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* order book */}
-          <section className="min-w-0 rounded-[22px] border border-border bg-surface">
-            <h2 className="border-b border-border px-4 py-3 text-[14px] font-semibold">Order book</h2>
+          <section className="min-w-0 rounded-[20px] border border-border bg-surface">
+            <h2 className="border-b border-border px-4 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">Order book</h2>
             {token.tradable ? (
-              <div className="p-2 text-[12.5px]">
-                <div className="grid grid-cols-3 px-2 pb-1 text-[11px] text-tertiary">
+              <div className="p-2 text-[13px]">
+                <div className="grid grid-cols-3 px-2 pb-1 text-[12px] text-tertiary">
                   <span>Price (USDC)</span>
                   <span className="text-right">Seats</span>
                   <span className="text-right">Total</span>
@@ -394,14 +394,14 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
                     className="relative grid w-full grid-cols-3 rounded px-2 py-[3px] text-left hover:bg-bg-subtle"
                   >
                     <span className="absolute inset-y-0 right-0 bg-[var(--down)] opacity-10" style={{ width: `${(a.qty / maxBook) * 100}%` }} />
-                    <span className="tnum relative font-mono text-down">{a.price.toFixed(2)}</span>
-                    <span className="tnum relative text-right font-mono">{a.qty}</span>
-                    <span className="tnum relative text-right font-mono text-secondary">{usd(a.price * a.qty)}</span>
+                    <span className="tnum relative font-mono-cond text-down">{a.price.toFixed(2)}</span>
+                    <span className="tnum relative text-right font-mono-cond">{a.qty}</span>
+                    <span className="tnum relative text-right font-mono-cond text-secondary">{usd(a.price * a.qty)}</span>
                   </button>
                 ))}
                 <div className="my-1 flex items-baseline justify-between border-y border-border px-2 py-2">
-                  <span className="tnum font-mono text-[16px] font-semibold">{token.marketPrice.toFixed(2)}</span>
-                  <span className="text-[11px] text-tertiary">Spread {(spread * 100).toFixed(2)}%</span>
+                  <span className="tnum font-mono-cond text-[16px] font-semibold">{token.marketPrice.toFixed(2)}</span>
+                  <span className="text-[12px] text-tertiary">Spread {(spread * 100).toFixed(2)}%</span>
                 </div>
                 {bids.slice(0, 8).map((b, i) => (
                   <button
@@ -411,9 +411,9 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
                     className="relative grid w-full grid-cols-3 rounded px-2 py-[3px] text-left hover:bg-bg-subtle"
                   >
                     <span className="absolute inset-y-0 right-0 bg-[var(--up)] opacity-10" style={{ width: `${(b.qty / maxBook) * 100}%` }} />
-                    <span className="tnum relative font-mono text-up">{b.price.toFixed(2)}</span>
-                    <span className="tnum relative text-right font-mono">{b.qty}</span>
-                    <span className="tnum relative text-right font-mono text-secondary">{usd(b.price * b.qty)}</span>
+                    <span className="tnum relative font-mono-cond text-up">{b.price.toFixed(2)}</span>
+                    <span className="tnum relative text-right font-mono-cond">{b.qty}</span>
+                    <span className="tnum relative text-right font-mono-cond text-secondary">{usd(b.price * b.qty)}</span>
                   </button>
                 ))}
               </div>
@@ -425,10 +425,10 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
           </section>
 
           {/* recent trades */}
-          <section className="min-w-0 rounded-[22px] border border-border bg-surface">
-            <h2 className="border-b border-border px-4 py-3 text-[14px] font-semibold">Recent trades</h2>
+          <section className="min-w-0 rounded-[20px] border border-border bg-surface">
+            <h2 className="border-b border-border px-4 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">Recent trades</h2>
             <div className="scroll-thin max-h-[436px] overflow-y-auto p-2 text-[12.5px]">
-              <div className="grid grid-cols-[56px_1fr_40px_1fr] gap-2 px-2 pb-1 text-[11px] text-tertiary">
+              <div className="grid grid-cols-[56px_1fr_40px_1fr] gap-2 px-2 pb-1 text-[12px] text-tertiary">
                 <span>Time</span>
                 <span className="text-right">Price</span>
                 <span className="text-right">Qty</span>
@@ -438,11 +438,11 @@ export function SeatTrading({ token, owned }: { token: SeatToken; owned: number 
                 <div key={t.id} className={cn("grid grid-cols-[56px_1fr_40px_1fr] items-center gap-2 rounded px-2 py-[3px]", t.wallet === "you" && "bg-primary-soft")}>
                   <span className="tnum font-mono text-tertiary">{time(t.at)}</span>
                   <span className={cn("tnum text-right font-mono", t.side === "buy" ? "text-up" : "text-down")}>
-                    {t.kind === "mint" ? <span className="mr-1 rounded bg-bg-muted px-1 py-px font-sans text-[10px] font-semibold text-secondary">MINT</span> : null}
+                    {t.kind === "mint" ? <span className="mr-1 rounded bg-bg-muted px-1 py-px font-sans text-[12px] font-semibold text-secondary">MINT</span> : null}
                     {t.price.toFixed(2)}
                   </span>
                   <span className="tnum text-right font-mono">{t.qty}</span>
-                  <span className="truncate text-right font-mono text-[11px] text-tertiary" title={t.sig}>
+                  <span className="truncate text-right font-mono text-[12px] text-tertiary" title={t.sig}>
                     {t.sig.slice(0, 4)}…{t.sig.slice(-4)}
                   </span>
                 </div>

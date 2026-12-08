@@ -1,8 +1,9 @@
 "use client";
 import * as M from "@radix-ui/react-dropdown-menu";
-import { Activity, Check, ChevronRight, BookOpen, CircleHelp, Copy, LayoutDashboard, LineChart, LogOut, Plug, Settings, ShieldCheck, User, UserPlus, Users, Wallet } from "lucide-react";
+import { Activity, Bell, Check, Globe, Moon, Sun, ChevronRight, BookOpen, CircleHelp, Copy, LayoutDashboard, LineChart, LogOut, Plug, Settings, ShieldCheck, User, UserPlus, Users, Wallet } from "@/components/common/icons";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import { Avatar } from "@/components/common";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { Dropdown, DropdownContent, DropdownItem, DropdownSeparator, DropdownTrigger, useHoverMenu } from "@/components/ui/dropdown";
@@ -26,7 +27,9 @@ export const ACCOUNT_LINKS: { href: string; label: MessageKey; icon: React.Eleme
 ];
 
 /** Binance-style account dropdown: identity card with ID + status chips, then account links. */
-export function AccountMenu() {
+/** `unread` (v2 header): the notification count sits on the avatar; on desktop the bell lives in this menu. */
+export function AccountMenu({ unread = 0 }: { unread?: number }) {
+  const { resolvedTheme, setTheme } = useTheme();
   const app = useApp();
   const router = useRouter();
   const toast = useToast();
@@ -48,7 +51,14 @@ export function AccountMenu() {
   return (
     <Dropdown {...hover.root}>
       <DropdownTrigger aria-label="Account menu" className="rounded-full" {...hover.trigger}>
-        <Avatar name={DEMO_USER.name} size={32} className="font-sans ring-2 ring-border dark:bg-white dark:text-primary dark:ring-white/30" />
+        <span className="relative block">
+          <span className="grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#9FB0F2,#5B7CFF)] text-[14px] font-semibold text-[#0b0d22]">
+            {DEMO_USER.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+          </span>
+          {unread ? (
+            <span className="tnum absolute -right-1 -top-1 hidden size-[18px] lg:grid place-items-center rounded-full border-2 border-bg bg-danger text-[10px] font-semibold text-white">{unread}</span>
+          ) : null}
+        </span>
       </DropdownTrigger>
       <DropdownContent className="w-[300px] p-2 font-sans" {...hover.content}>
         <div className="px-2 pb-3 pt-2">
@@ -78,6 +88,16 @@ export function AccountMenu() {
           </div>
         </div>
         <DropdownSeparator />
+        <DropdownItem onSelect={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} className="h-10 text-[14px]">
+          {resolvedTheme === "dark" ? <Sun strokeWidth={1.75} /> : <Moon strokeWidth={1.75} />} {resolvedTheme === "dark" ? "Light theme" : "Dark theme"}
+        </DropdownItem>
+        <DropdownItem onSelect={() => router.push("/settings")} className="h-10 text-[14px]">
+          <Globe strokeWidth={1.75} /> Language & currency
+        </DropdownItem>
+        <DropdownItem onSelect={() => router.push("/app/notifications")} className="h-10 text-[14px]">
+          <Bell strokeWidth={1.75} /> Notifications
+          {unread ? <span className="tnum ml-auto rounded-full bg-danger px-1.5 text-[11px] font-semibold text-white">{unread}</span> : null}
+        </DropdownItem>
         {ACCOUNT_LINKS.map((l) => (
           <DropdownItem key={l.href} onSelect={() => router.push(l.href)} className="h-10 text-[14px]">
             <l.icon strokeWidth={1.75} /> {t(l.label)}

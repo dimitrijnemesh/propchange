@@ -12,7 +12,7 @@ import {
   Plus,
   ShieldCheck,
   Wallet,
-} from "lucide-react";
+} from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { SolanaBadge, SolanaMark } from "@/components/common/solana-mark";
 import Link from "next/link";
@@ -139,13 +139,13 @@ export function SeatPanel({ s, accounts }: { s: SeatStrategy; accounts: Exchange
 
   return (
     <>
-      <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm" aria-label="Get a seat">
+      <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm" aria-label="Take a Seat">
         <div className="flex items-baseline justify-between">
           <span className="text-caption text-secondary">Seat price</span>
           <span className="text-caption text-tertiary">{term} days</span>
         </div>
         <div className="mt-1 flex items-baseline gap-2">
-          <span className="tnum text-[32px] font-bold leading-10">{fmtNumber(price * seats)}</span>
+          <span className="tnum text-[32px] font-display font-medium leading-10 tracking-[-0.02em]">{fmtNumber(price * seats)}</span>
           <span className="font-semibold text-secondary">USDC</span>
         </div>
         <p className="text-caption text-tertiary">Price rises as seats fill · locked for your term</p>
@@ -213,7 +213,7 @@ export function SeatPanel({ s, accounts }: { s: SeatStrategy; accounts: Exchange
             </>
           ) : (
             <Button size="lg" className="w-full" onClick={gate.guard(() => setOpen(true))}>
-              <SeatIcon strokeWidth={1.75} /> Get a seat
+              <SeatIcon strokeWidth={1.75} /> Take a Seat
             </Button>
           )}
         </div>
@@ -259,7 +259,7 @@ export function SeatPanel({ s, accounts }: { s: SeatStrategy; accounts: Exchange
             Join waitlist
           </Button>
         ) : (
-          <Button onClick={gate.guard(() => setOpen(true))}>Get a seat</Button>
+          <Button onClick={gate.guard(() => setOpen(true))}>Take a Seat</Button>
         )}
       </div>
 
@@ -347,7 +347,7 @@ export function BuySeatDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent wide title={done ? "Seat active" : `Get a seat · ${s.name}`} description={done ? undefined : `by ${s.traderHandle}`}>
+      <DialogContent wide title={done ? "Seat active" : `Take a Seat · ${s.name}`} description={done ? undefined : `by ${s.traderHandle}`}>
         {done ? (
           <div className="flex flex-col items-center px-6 py-10 text-center">
             <div className="flex size-14 items-center justify-center rounded-full bg-success-soft text-success">

@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, CheckCircle2, KeyRound, Plus, Trash2, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, KeyRound, Plus, Trash2, XCircle } from "@/components/common/icons";
 import { useState } from "react";
 import { ConnectAccountForm } from "@/components/seat/buy-seat";
 import { Badge } from "@/components/ui/badge";

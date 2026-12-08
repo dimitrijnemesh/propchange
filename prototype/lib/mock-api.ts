@@ -189,6 +189,7 @@ const roundPerf = (p: Record<Period, number>) =>
 function lean(s: StrategyWithSpark): StrategyWithSpark {
   return {
     ...s,
+    outcomes: s.epochs.filter((e) => e.outcome !== "running" && e.outcome !== "upcoming").map((e) => e.outcome),
     spark: thin(s.spark, 40),
     perf: roundPerf(s.perf),
     epochs: [],
@@ -264,6 +265,33 @@ export async function getTrader(handle: string) {
 export async function getTraders() {
   await latency(50, 100);
   return traders;
+}
+
+/** /traders: one row per trader, aggregated from their strategies (Epochs kept is the headline). */
+export async function getTradersOverview() {
+  await latency();
+  return traders
+    .map((t) => {
+      const own = strategies.filter((s) => s.traderHandle === t.handle);
+      const live = own.filter((s) => s.state !== "closed");
+      const kept = own.reduce((a, s) => a + s.compliance.kept, 0);
+      const settled = own.reduce((a, s) => a + s.compliance.settled, 0);
+      const rets = live.map((s) => (s.metrics.historyDays < 365 ? s.metrics.returnAll : s.metrics.return12m));
+      return {
+        handle: t.handle,
+        name: t.name,
+        verification: t.verification,
+        country: t.country,
+        strategies: live.length,
+        kept,
+        settled,
+        bestReturn: rets.length ? Math.max(...rets) : 0,
+        seatsTaken: live.reduce((a, s) => a + s.seatsTaken, 0),
+        venues: [...new Set(live.map((s) => s.venue))],
+      };
+    })
+    .filter((t) => t.strategies > 0)
+    .sort((a, b) => b.kept / Math.max(1, b.settled) - a.kept / Math.max(1, a.settled) || b.settled - a.settled);
 }
 
 export function seatPriceHistory(s: Strategy) {
@@ -422,7 +450,19 @@ export async function getHomeData() {
         .filter((s) => s.id !== "eth-swing" && s.state !== "paused")
         .sort((a, b) => b.seatsTraded30d / b.seatsTotal - a.seatsTraded30d / a.seatsTotal)
         .slice(0, 3),
-    ].map((s) => lean(withSpark(s))),
+    ].map((s) => ({ ...lean(withSpark(s)), epochs: s.epochs })), // home cards draw one bar per Epoch
+    /** Home "Discipline, not hype." filter chips: three cards per board, epochs kept for the bars. */
+    seatBoards: (() => {
+      const open = live.filter((s) => s.state !== "paused");
+      const card = (s: Strategy) => ({ ...lean(withSpark(s)), epochs: s.epochs });
+      const pick = (xs: Strategy[]) => xs.slice(0, 3).map(card);
+      return {
+        all: [strategyById("eth-swing")!, ...[...open].filter((s) => s.id !== "eth-swing").sort((a, b) => b.seatsTraded30d / b.seatsTotal - a.seatsTraded30d / a.seatsTotal)].slice(0, 3).map(card),
+        hot: pick([...open].sort((a, b) => b.seatsTraded30d - a.seatsTraded30d)),
+        free: pick(open.filter((s) => s.seatsTaken < s.seatsTotal).sort((a, b) => b.compliance.kept - a.compliance.kept)),
+        top: pick([...open].sort((a, b) => b.compliance.kept / Math.max(1, b.compliance.settled) - a.compliance.kept / Math.max(1, a.compliance.settled) || b.compliance.settled - a.compliance.settled)),
+      };
+    })(),
     /** Rows for the home markets table (compliance order). */
     table: [...live].sort(sorters.compliance).map((s) => {
       const w = withSpark(s);

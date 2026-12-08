@@ -30,7 +30,7 @@ export function FollowerCalculator() {
       </div>
       <div className="rounded-lg bg-bg-subtle p-5">
         <div className="text-caption text-secondary">Seat price</div>
-        <div className="tnum mt-1 text-[36px] font-bold leading-[44px]">{fmtNumber(price)}</div>
+        <div className="tnum mt-1 text-[36px] font-display font-medium leading-[44px] tracking-[-0.02em]">{fmtNumber(price)}</div>
         <div className="text-caption text-tertiary">USDC for {term} days · {fmtNumber(price / (term / 30))} per 30d</div>
         <dl className="tnum mt-5 space-y-1.5 border-t border-border pt-4 text-[13px]">
           <div className="flex justify-between"><dt className="text-secondary">Base</dt><dd>{base.toFixed(2)}</dd></div>
@@ -109,7 +109,7 @@ export function TraderCalculator() {
         </table>
         <div className="border-t border-border bg-bg-subtle p-4">
           <div className="text-caption text-secondary">Your income per kept Epoch</div>
-          <div className="tnum text-[30px] font-bold leading-9 text-primary-text">{fmtMoney(traderTotal, { currency: "USDC", digits: 0 })}</div>
+          <div className="tnum text-[30px] font-display font-medium leading-9 text-primary-text tracking-[-0.02em]">{fmtMoney(traderTotal, { currency: "USDC", digits: 0 })}</div>
           <div className="tnum text-caption text-tertiary">Platform {fmtMoney(platform, { currency: "USDC", digits: 0 })} · Hard breach → 0 for that Epoch</div>
         </div>
       </div>

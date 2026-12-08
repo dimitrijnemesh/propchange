@@ -1,5 +1,5 @@
 "use client";
-import { Star } from "lucide-react";
+import { Star } from "@/components/common/icons";
 import { toggleWatch, useWatchlist } from "@/lib/watchlist";
 import { cn } from "@/lib/utils";
 import { useAuthGate } from "@/components/auth/auth-gate";

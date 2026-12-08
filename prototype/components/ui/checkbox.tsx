@@ -1,6 +1,6 @@
 "use client";
 import * as C from "@radix-ui/react-checkbox";
-import { Check } from "lucide-react";
+import { Check } from "@/components/common/icons";
 import { cn } from "@/lib/utils";
 
 export function Checkbox({ checked, onCheckedChange, id, className }: { checked: boolean; onCheckedChange: (v: boolean) => void; id?: string; className?: string }) {

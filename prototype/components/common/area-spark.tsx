@@ -41,7 +41,9 @@ export function AreaSpark({
 /** Solid green/red change pill, exchange-ticker style. */
 export function ChangePill({ v, className }: { v: number; className?: string }) {
   return (
-    <span className={cn("tnum inline-block rounded-md px-1.5 py-0.5 text-[12.5px] font-semibold text-white", v >= 0 ? "bg-[var(--up)]" : "bg-[var(--down)]", className)}>
+    // v2: colour + ▲▼ + mono digits, no filled badge (README-v2 §2.4)
+    <span className={cn("tnum inline-flex items-center gap-1 whitespace-nowrap font-mono text-[12.5px]", v >= 0 ? "text-up" : "text-down", className)}>
+      <span aria-hidden className="text-[0.75em]">{v >= 0 ? "▲" : "▼"}</span>
       {fmtPct(v, { sign: true })}
     </span>
   );

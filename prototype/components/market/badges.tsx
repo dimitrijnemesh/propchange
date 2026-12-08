@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, CircleDot, PauseCircle, ShieldCheck, Sparkles, Users, XCircle } from "lucide-react";
+import { AlertTriangle, BadgeCheck, CircleDot, PauseCircle, ShieldCheck, Sparkles, Users, XCircle } from "@/components/common/icons";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip } from "@/components/ui/tooltip";
 import { riskLevel } from "@/lib/domain";

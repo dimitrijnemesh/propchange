@@ -1,4 +1,4 @@
-import { CheckCircle2, Lock, RotateCcw } from "lucide-react";
+import { CheckCircle2, Lock, RotateCcw } from "@/components/common/icons";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 

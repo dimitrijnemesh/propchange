@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "@/components/common/icons";
 import { EmptyState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 

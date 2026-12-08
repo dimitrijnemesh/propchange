@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/common/icons";
 import { PageHeader } from "@/components/layout/page-header";
 import { cn } from "@/lib/utils";
 import { daysAgoLabel } from "@/mock/nav";
@@ -41,7 +41,7 @@ export default function StatusPage() {
 
       <div className="mt-8 space-y-6">
         {groups.map((g, gi) => (
-          <section key={g.title} className="rounded-[22px] border border-border bg-surface">
+          <section key={g.title} className="rounded-[20px] border border-border bg-surface">
             <h2 className="border-b border-border px-5 py-3 font-semibold">{g.title}</h2>
             <ul className="divide-y divide-border">
               {g.items.map((name, i) => {
@@ -64,7 +64,7 @@ export default function StatusPage() {
                         />
                       ))}
                     </div>
-                    <div className="mt-1.5 flex justify-between text-[11.5px] text-tertiary">
+                    <div className="mt-1.5 flex justify-between text-[12px] text-tertiary">
                       <span>90 days ago</span>
                       <span className="tnum">{uptime.toFixed(2)}% uptime</span>
                       <span>Today</span>
@@ -81,7 +81,7 @@ export default function StatusPage() {
         <h2 className="text-[18px] font-semibold">Past incidents</h2>
         <ul className="mt-3 space-y-3">
           {incidents.map((i) => (
-            <li key={i.title} className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+            <li key={i.title} className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold">{i.title}</span>
                 <span className="text-[12.5px] text-tertiary">

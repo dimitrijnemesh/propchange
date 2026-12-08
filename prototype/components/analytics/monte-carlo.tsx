@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, Dices, Info, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Dices, Info, ShieldCheck } from "@/components/common/icons";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import {
@@ -27,7 +27,7 @@ import { dailyReturns } from "@/lib/series-stats";
 import { cn } from "@/lib/utils";
 import type { NavPoint } from "@/types/domain";
 
-const axis = { tickLine: false, axisLine: false, fontSize: 11 } as const;
+const axis = { tickLine: false, axisLine: false, fontSize: 12 } as const;
 const PRESETS = {
   conservative: { maxLoss: 10, dailyLoss: 3, sizeScale: 0.5 },
   balanced: { maxLoss: 20, dailyLoss: 5, sizeScale: 1 },
@@ -40,7 +40,7 @@ const pct = (v: number) => fmtPct(v, { sign: true });
 
 function TipBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md bg-[#131417] px-3 py-2 text-xs leading-[18px] text-[#EAECEF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
+    <div className="rounded-md bg-[#161C47] px-3 py-2 text-xs leading-[18px] text-[#EAEDFF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
       {children}
     </div>
   );
@@ -62,7 +62,7 @@ function Result({
   tone?: "up" | "down" | "warning";
 }) {
   return (
-    <div className="min-w-0 rounded-[22px] border border-border bg-surface p-4">
+    <div className="min-w-0 rounded-[20px] border border-border bg-surface p-4">
       <div className="flex items-center gap-1.5 text-caption text-secondary">
         <span className="truncate">{label}</span>
         <InfoTip content={info} label={`About ${label}`} />
@@ -137,7 +137,7 @@ export function MonteCarlo({
       </div>
 
       {/* Controls */}
-      <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+      <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Label>Your risk profile</Label>
@@ -244,7 +244,7 @@ export function MonteCarlo({
 
         <Insights s={s} maxLoss={maxLoss} dailyLoss={dailyLoss} sizeScale={sizeScale} />
 
-        <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+        <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-h3">Simulated equity paths</h3>
@@ -282,7 +282,7 @@ export function MonteCarlo({
                   }}
                 />
                 <ReferenceLine y={0} stroke="var(--border-strong)" />
-                <ReferenceLine y={-maxLoss} stroke="var(--warning)" strokeDasharray="4 4" label={{ value: `Stop −${maxLoss}%`, position: "insideBottomLeft", fill: "var(--warning)", fontSize: 11 }} />
+                <ReferenceLine y={-maxLoss} stroke="var(--warning)" strokeDasharray="4 4" label={{ value: `Stop −${maxLoss}%`, position: "insideBottomLeft", fill: "var(--warning)", fontSize: 12 }} />
                 <Area dataKey="band90" stroke="none" fill="var(--chart-nav)" fillOpacity={0.12} isAnimationActive={false} />
                 <Area dataKey="band50" stroke="none" fill="var(--chart-nav)" fillOpacity={0.2} isAnimationActive={false} />
                 {showPaths
@@ -314,7 +314,7 @@ export function MonteCarlo({
         </section>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <section className="min-w-0 rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+          <section className="min-w-0 rounded-[20px] border border-border bg-surface p-5 shadow-sm">
             <h3 className="text-h3">Distribution of final returns</h3>
             <p className="mb-4 text-secondary">Number of futures ending in each return range</p>
             <div style={{ height: 230 }}>
@@ -339,7 +339,7 @@ export function MonteCarlo({
               </ResponsiveContainer>
             </div>
           </section>
-          <section className="min-w-0 rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+          <section className="min-w-0 rounded-[20px] border border-border bg-surface p-5 shadow-sm">
             <h3 className="text-h3">Distribution of max drawdown</h3>
             <p className="mb-4 text-secondary">Deepest fall on your allocation within each future</p>
             <div style={{ height: 230 }}>

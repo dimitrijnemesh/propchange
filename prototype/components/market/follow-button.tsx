@@ -1,5 +1,5 @@
 "use client";
-import { Check, UserPlus } from "lucide-react";
+import { Check, UserPlus } from "@/components/common/icons";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 

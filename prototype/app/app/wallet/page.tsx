@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import { Lock } from "@/components/common/icons";
 import { ClaimRefund } from "@/components/app/claim-refund";
 import { Money } from "@/components/common";
 import { Address } from "@/components/common/address";

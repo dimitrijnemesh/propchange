@@ -1,5 +1,5 @@
 "use client";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/components/common/icons";
 import { useState } from "react";
 import { shortAddr } from "@/lib/format";
 import { cn } from "@/lib/utils";

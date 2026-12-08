@@ -1,6 +1,6 @@
 "use client";
 import { Price } from "@/components/layout/currency";
-import { ArrowDown, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUpDown } from "@/components/common/icons";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { AreaSpark, ChangePill } from "@/components/common/area-spark";
@@ -72,7 +72,7 @@ export function SeatMarketTable({ rows }: { rows: SeatRow[] }) {
           { value: "waitlist", label: "Waitlist" },
         ]}
       />
-      <div className="scroll-thin overflow-x-auto rounded-[22px] border border-border bg-surface">
+      <div className="scroll-thin overflow-x-auto rounded-[20px] border border-border bg-surface">
         <table className="w-full min-w-[760px] text-[14px]">
           <thead className="text-[12.5px] text-tertiary">
             <tr className="border-b border-border">
@@ -118,7 +118,7 @@ export function SeatMarketTable({ rows }: { rows: SeatRow[] }) {
                     </div>
                   </td>
                   <td className="tnum px-4 text-right">
-                    <LivePrice value={s.marketPrice} className="font-semibold" />
+                    <LivePrice value={s.marketPrice} className="font-mono" />
                   </td>
                   <td className="px-4 text-right">
                     <ChangePill v={s.seatPrice7dChange} />

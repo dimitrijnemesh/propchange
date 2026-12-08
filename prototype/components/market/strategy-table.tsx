@@ -1,7 +1,7 @@
 "use client";
 import { Price } from "@/components/layout/currency";
 import { createColumnHelper, getCoreRowModel, useReactTable, type CellContext, type HeaderContext } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "@/components/common/icons";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { memo, useMemo } from "react";
@@ -141,7 +141,7 @@ export const StrategyTable = memo(function StrategyTable({ rows, leaderboard }: 
                 : "bg-primary text-on-primary hover:bg-primary-hover",
           )}
         >
-          {s.state === "paused" ? "Paused" : s.seatsTaken >= s.seatsTotal ? "Waitlist" : "Get seat"}
+          {s.state === "paused" ? "Paused" : s.seatsTaken >= s.seatsTotal ? "Join waitlist" : "Take a Seat"}
         </Link>
       ),
     }),
@@ -159,7 +159,7 @@ export const StrategyTable = memo(function StrategyTable({ rows, leaderboard }: 
   const firstSticky = leaderboard ? 1 : 0;
 
   return (
-    <div className="scroll-thin overflow-x-auto rounded-[22px] border border-border bg-surface">
+    <div className="scroll-thin overflow-x-auto rounded-[20px] border border-border bg-surface">
       <table className="w-full min-w-[760px] border-collapse text-[14px]">
         <thead className="sticky top-0 z-10">
           {table.getHeaderGroups().map((hg) => (

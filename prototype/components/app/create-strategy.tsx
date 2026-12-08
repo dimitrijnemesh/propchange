@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, ChevronLeft, Info, Rocket, Sparkles } from "lucide-react";
+import { CheckCircle2, ChevronLeft, Info, Rocket, Sparkles } from "@/components/common/icons";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -85,7 +85,7 @@ export function CreateStrategy() {
       <ol className="hidden space-y-1 lg:block" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-3 rounded-md px-3 py-2", i === step && "bg-primary-soft font-semibold text-primary-soft-text", i > step && "text-tertiary")}>
-            <span className={cn("tnum flex size-6 items-center justify-center rounded-full text-[12px] font-bold", i < step ? "bg-success text-white" : i === step ? "bg-primary text-white" : "bg-bg-muted")}>
+            <span className={cn("tnum flex size-6 items-center justify-center rounded-full text-[12px] font-bold", i < step ? "bg-success text-bg" : i === step ? "bg-primary text-on-primary" : "bg-bg-muted")}>
               {i < step ? "✓" : i + 1}
             </span>
             {s}

@@ -24,11 +24,11 @@ import { periodStats } from "@/lib/series-stats";
 import { cn } from "@/lib/utils";
 import type { NavPoint } from "@/types/domain";
 
-export const axis = { tickLine: false, axisLine: false, fontSize: 11 } as const;
+export const axis = { tickLine: false, axisLine: false, fontSize: 12 } as const;
 
 export function TipBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md bg-[#131417] px-3 py-2 text-xs leading-[18px] text-[#EAECEF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
+    <div className="rounded-md bg-[#161C47] px-3 py-2 text-xs leading-[18px] text-[#EAEDFF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
       {children}
     </div>
   );
@@ -56,7 +56,7 @@ export function AxisPill({
   return (
     <g>
       <rect x={x} y={y - 9} width={w} height={18} rx={4} fill={fill} />
-      <text x={x + w / 2} y={y + 3.5} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="#fff" style={{ fontFamily: "var(--font-jetbrains), monospace" }}>
+      <text x={x + w / 2} y={y + 3.5} textAnchor="middle" fontSize={12} fontWeight={600} fill="#fff" style={{ fontFamily: "var(--font-pc-mono), monospace" }}>
         {text}
       </text>
     </g>
@@ -232,7 +232,7 @@ export function NavChart({ data, height = 300 }: { data: NavPoint[]; height?: nu
                 aria-checked={period === p}
                 onClick={() => setPeriod(p)}
                 className={cn(
-                  "h-6 rounded-[5px] px-2 font-mono text-[11px] font-semibold transition-colors",
+                  "h-6 rounded-[5px] px-2 font-mono text-[12px] font-semibold transition-colors",
                   period === p ? "bg-surface text-text shadow-sm dark:bg-bg-muted" : "text-tertiary hover:text-text",
                 )}
               >
@@ -344,7 +344,7 @@ export function ReturnDistribution({
               ))}
             </Bar>
             <Line type="monotone" dataKey="normal" stroke="var(--text-secondary)" strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-            <ReferenceLine x={snap(meanPct)} stroke="var(--chart-nav)" label={{ value: "Mean", position: "top", fill: "var(--text-secondary)", fontSize: 11 }} />
+            <ReferenceLine x={snap(meanPct)} stroke="var(--chart-nav)" label={{ value: "Mean", position: "top", fill: "var(--text-secondary)", fontSize: 12 }} />
             <ReferenceLine x={snap(-varPct)} stroke="var(--warning)" strokeDasharray="3 3" />
           </ComposedChart>
         </ResponsiveContainer>
@@ -405,7 +405,7 @@ export function PriceCurveChart({
           />
           <Line type="monotone" dataKey="price" stroke="var(--chart-nav)" strokeWidth={2} dot={false} isAnimationActive={false} />
           <ReferenceDot x={currentOcc} y={currentPrice} r={5} fill="var(--primary)" stroke="var(--bg)" strokeWidth={2} />
-          <ReferenceLine x={currentOcc} stroke="var(--border-strong)" strokeDasharray="3 3" label={{ value: "Now", position: "top", fill: "var(--text-secondary)", fontSize: 11 }} />
+          <ReferenceLine x={currentOcc} stroke="var(--border-strong)" strokeDasharray="3 3" label={{ value: "Now", position: "top", fill: "var(--text-secondary)", fontSize: 12 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -495,7 +495,7 @@ export function StatStrip({
     >
       {items.map((it) => (
         <div key={it.label} className="bg-bg-subtle px-3 py-2.5">
-          <dt className="truncate text-[11px] font-medium text-tertiary">{it.label}</dt>
+          <dt className="truncate text-[12px] font-medium text-tertiary">{it.label}</dt>
           <dd
             className={cn(
               "tnum mt-0.5 truncate text-[14px] font-semibold",

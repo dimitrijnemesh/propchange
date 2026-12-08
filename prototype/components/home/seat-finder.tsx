@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/common/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Avatar } from "@/components/common";
@@ -51,7 +51,7 @@ function Pills<T extends string | number>({ value, onChange, options, label }: {
           )}
         >
           {o.label}
-          {o.hint ? <span className={cn("text-[12px] font-normal", value === o.v ? "text-white/75" : "text-tertiary")}>{o.hint}</span> : null}
+          {o.hint ? <span className={cn("text-[12px] font-normal", value === o.v ? "opacity-75" : "text-tertiary")}>{o.hint}</span> : null}
         </button>
       ))}
     </div>
@@ -119,7 +119,7 @@ export function SeatFinder({ rows }: { rows: SeatRow[] }) {
                         {r.traderHandle} · {r.venue}
                       </div>
                     </div>
-                    {i === 0 ? <span className="rounded-full bg-primary/15 px-2.5 py-1 text-[11px] font-semibold text-primary-text">Best match</span> : null}
+                    {i === 0 ? <span className="rounded-full bg-primary/15 px-2.5 py-1 text-[12px] font-semibold text-primary-text">Best match</span> : null}
                   </div>
                   <AreaSpark data={r.priceHistory} up={r.priceHistory[r.priceHistory.length - 1] >= r.priceHistory[0]} id={`sf-${r.id}`} className="mt-5 h-16 w-full" />
                   <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4 text-[12px]">

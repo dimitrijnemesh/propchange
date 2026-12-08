@@ -1,6 +1,6 @@
 import { Price } from "@/components/layout/currency";
 import Link from "next/link";
-import { Clock, Gauge, TrendingUp } from "lucide-react";
+import { Clock, Gauge, TrendingUp } from "@/components/common/icons";
 import { Avatar } from "@/components/common";
 import { ChangePill } from "@/components/common/area-spark";
 import type { SeatRow } from "@/lib/mock-api";

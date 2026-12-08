@@ -18,7 +18,7 @@ import {
   UserPlus,
   Users,
   Wallet,
-} from "lucide-react";
+} from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -157,7 +157,7 @@ function MobileTabBar({ items, role }: { items: Item[]; role: "follower" | "trad
           <Link
             key={it.href}
             href={it.href}
-            className={cn("flex flex-col items-center justify-center gap-1 text-[11px] font-medium", on ? "text-primary-text" : "text-tertiary")}
+            className={cn("flex flex-col items-center justify-center gap-1 text-[12px] font-medium", on ? "text-primary-text" : "text-tertiary")}
           >
             <it.icon className="size-5" strokeWidth={1.75} />
             <span className="max-w-full truncate px-1">{it.label}</span>
@@ -165,7 +165,7 @@ function MobileTabBar({ items, role }: { items: Item[]; role: "follower" | "trad
         );
       })}
       <D.Root open={open} onOpenChange={setOpen}>
-        <D.Trigger className="flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-tertiary">
+        <D.Trigger className="flex flex-col items-center justify-center gap-1 text-[12px] font-medium text-tertiary">
           <MoreHorizontal className="size-5" strokeWidth={1.75} />
           More
         </D.Trigger>

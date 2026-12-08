@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, PlusCircle } from "lucide-react";
+import { AlertTriangle, ArrowRight, PlusCircle } from "@/components/common/icons";
 import { EarningsChart } from "@/components/analytics/charts";
 import { MetricTile, Money } from "@/components/common";
 import { usageTone } from "@/components/contract/risk-contract";

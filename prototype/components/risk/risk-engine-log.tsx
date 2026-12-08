@@ -1,4 +1,4 @@
-import { AlertTriangle, Info, OctagonX } from "lucide-react";
+import { AlertTriangle, Info, OctagonX } from "@/components/common/icons";
 import { fmtDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { RiskLogEntry } from "@/types/domain";

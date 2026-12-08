@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, Bell, Coins, Scale, ShieldAlert } from "lucide-react";
+import { AlertTriangle, Bell, Coins, Scale, ShieldAlert } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import Link from "next/link";
 import { useState } from "react";
@@ -21,7 +21,7 @@ export function NotificationList({ items }: { items: Notification[] }) {
           Mark all as read
         </Button>
       </div>
-      <ul className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-surface">
+      <ul className="divide-y divide-border overflow-hidden rounded-[20px] border border-border bg-surface">
         {list.map((n) => {
           const I = icons[n.kind];
           return (

@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/common/icons";
 import Link from "next/link";
 import { Avatar } from "@/components/common";
 import { AreaSpark, ChangePill } from "@/components/common/area-spark";

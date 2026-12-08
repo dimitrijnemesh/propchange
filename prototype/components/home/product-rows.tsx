@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/common/icons";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -37,7 +37,7 @@ export function ProductRows() {
             onMouseEnter={() => setActive(i)}
             className={cn(
               "group relative block border-b border-border transition-colors duration-300",
-              active === i ? "border-transparent bg-[#3b63ff] text-white" : "bg-transparent",
+              active === i ? "border-transparent bg-[#9FB0F2] text-white" : "bg-transparent",
             )}
           >
             {/* white "loading" stripe running along the bottom of the hovered row */}
