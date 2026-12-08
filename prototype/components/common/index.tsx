@@ -18,8 +18,8 @@ export function Money({
   if (currency === "USDC") {
     const num = fmtMoney(value, { currency: "USD", compact, digits }).replace("$", "");
     return (
-      <span className={cn("tnum whitespace-nowrap", className)}>
-        {num}
+      <span className={cn("tnum", className)}>
+        <span className="whitespace-nowrap">{num}</span>
         <span className="ml-[0.3em] font-sans text-[max(12px,0.5em)] font-normal tracking-normal text-secondary">USDC</span>
       </span>
     );
@@ -141,7 +141,7 @@ export function MetricTile({
         {label}
         {info ? <InfoTip content={info} label={`About ${label}`} /> : null}
       </div>
-      <div className="text-metric-xl mt-1.5 truncate">{value}</div>
+      <div className="text-metric-xl mt-1.5 min-w-0 break-words">{value}</div>
       {sub ? <div className="mt-1 text-caption text-tertiary">{sub}</div> : null}
       {children}
     </div>
