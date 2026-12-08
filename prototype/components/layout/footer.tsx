@@ -1,52 +1,53 @@
 import Link from "next/link";
-import { SocialLinks } from "@/components/common/social-links";
 import { SolanaBadge } from "@/components/common/solana-mark";
 import { getT } from "@/lib/i18n/server";
-import { SITE_NAV } from "@/lib/site-nav";
-import { LanguageSwitcher } from "./language-switcher";
-import { LogoMark } from "./logo";
-import { ThemeToggle } from "./theme-toggle";
+import { SOCIALS } from "@/lib/site-nav";
+import { Logo } from "./logo";
+
+/** v2 footer (mock home.html): one row — logo · key links · socials; a quiet legal line under it. */
+const LINKS = [
+  { href: "/strategies", label: "Strategies" },
+  { href: "/seats", label: "Seats" },
+  { href: "/traders", label: "Traders" },
+  { href: "/how-it-works", label: "Learn" },
+  { href: "/fees", label: "Fees" },
+  { href: "/status", label: "Status" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/privacy", label: "Privacy" },
+];
 
 export async function Footer() {
   const t = await getT();
+  const socials = SOCIALS.filter((s) => s.key === "x" || s.key === "telegram");
   return (
-    <footer className="mt-20 border-t border-border bg-bg-subtle">
-      <div className="container-market grid grid-cols-2 gap-8 py-12 md:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(5,minmax(0,1fr))]">
-        {/* Community (Binance-style: socials first) */}
-        <div className="col-span-2 md:col-span-3 lg:col-span-1">
-          <h4 className="text-[15px] font-semibold text-text">{t("menu.community")}</h4>
-          <SocialLinks className="mt-4 max-w-[220px]" />
-          <Link href="/community" className="mt-4 inline-block text-[13px] font-semibold text-primary-text hover:underline">
-            {t("menu.communityHub")} →
-          </Link>
+    <footer className="mt-[110px] border-t border-border">
+      <div className="container-market flex flex-col gap-6 pb-6 pt-12 md:pt-[70px] lg:!px-20 xl:flex-row xl:items-center xl:justify-between">
+        <Logo onBlue />
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-1 gap-y-2 text-[14px] text-secondary">
+          {LINKS.map((l, i) => (
+            <span key={l.href} className="inline-flex items-center gap-1">
+              {i > 0 ? <span aria-hidden className="text-tertiary">·</span> : null}
+              <Link href={l.href} className="px-1 transition-colors hover:text-text">
+                {l.label}
+              </Link>
+            </span>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 text-[14px] text-secondary">
+          {socials.map((s, i) => (
+            <span key={s.key} className="inline-flex items-center gap-1">
+              {i > 0 ? <span aria-hidden className="text-tertiary">·</span> : null}
+              <a href={s.url} target="_blank" rel="noreferrer" className="px-1 transition-colors hover:text-text">
+                {s.key === "x" ? "X" : s.name}
+              </a>
+            </span>
+          ))}
         </div>
-        {SITE_NAV.map((c) => (
-          <div key={c.title}>
-            <h4 className="text-[15px] font-semibold text-text">{t(c.title)}</h4>
-            <ul className="mt-4 space-y-2.5">
-              {c.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-[14px] text-secondary transition-colors hover:text-text">
-                    {t(l.label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
       </div>
-      <div className="border-t border-border">
-        <div className="container-market flex flex-col gap-4 pb-14 pt-6 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <LogoMark size={16} />
-            <span className="text-caption text-secondary">© 2026 PropChange</span>
-            <span aria-hidden className="h-3 w-px bg-border-strong" />
-            <SolanaBadge label="Built on Solana" />
-            <ThemeToggle />
-            <LanguageSwitcher full />
-          </div>
-          <p className="text-caption text-tertiary md:ml-auto md:max-w-[640px] md:text-right">{t("footer.disclaimer")}</p>
-        </div>
+      <div className="container-market flex flex-col gap-3 pb-14 pt-4 text-[12px] text-tertiary lg:!px-20 md:flex-row md:items-center">
+        <span>© 2026 PropChange</span>
+        <SolanaBadge label="Built on Solana" />
+        <p className="md:ml-auto md:max-w-[640px] md:text-right">{t("footer.disclaimer")}</p>
       </div>
     </footer>
   );

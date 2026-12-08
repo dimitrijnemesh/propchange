@@ -2,7 +2,7 @@
 import { getWallets } from "@wallet-standard/app";
 import type { Wallet, WalletAccount } from "@wallet-standard/base";
 import { Connection, Transaction, clusterApiUrl } from "@solana/web3.js";
-import { ArrowUpRight, BadgeCheck, Check, Coins, Loader2, RotateCcw, Wallet as WalletIcon } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, Coins, Loader2, RotateCcw, Wallet as WalletIcon } from "@/components/common/icons";
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
@@ -138,13 +138,13 @@ export function DevnetPanel() {
   const steps = [
     { n: 1, done: !!owner, label: owner ? `Phantom · ${short(owner)}` : "Connect Phantom (Devnet)" },
     { n: 2, done: (state.usdc ?? 0) >= cfg.seat.priceUsdc || (state.seats ?? 0) > 0, label: "Get test USDC" },
-    { n: 3, done: (state.seats ?? 0) > 0, label: `Buy 1 Seat · ${cfg.seat.priceUsdc} dUSDC` },
+    { n: 3, done: (state.seats ?? 0) > 0, label: `Take a Seat · ${cfg.seat.priceUsdc} dUSDC` },
   ];
 
   return (
-    <section className="rounded-[28px] bg-surface p-5 ring-1 ring-primary/40 md:p-6">
+    <section className="rounded-[20px] border border-border bg-surface p-5 md:p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-[16px] font-semibold">
+        <h2 className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-secondary">
           <span className="live-dot" /> Live on Solana devnet
         </h2>
         <a href={explorer("address", cfg.seat.mint)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-primary-text hover:underline">
@@ -162,7 +162,7 @@ export function DevnetPanel() {
       <ol className="mt-4 space-y-1.5">
         {steps.map((s) => (
           <li key={s.n} className="flex items-center gap-2.5 text-[13.5px]">
-            <span className={cn("inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold", s.done ? "bg-[var(--up)] text-white" : "bg-bg-muted text-tertiary")}>
+            <span className={cn("inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[12px] font-bold", s.done ? "bg-[var(--up)] text-bg" : "bg-bg-muted text-tertiary")}>
               {s.done ? <Check className="size-3" strokeWidth={3} /> : s.n}
             </span>
             <span className={s.done ? "text-text" : "text-secondary"}>{s.label}</span>
@@ -174,7 +174,7 @@ export function DevnetPanel() {
         {!owner ? (
           hasPhantom ? (
             <Action onClick={connect} busy={busy === "connect"} icon={<WalletIcon className="size-4" />} primary>
-              Connect Phantom
+              Connect wallet
             </Action>
           ) : (
             <a href="https://phantom.com/download" target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary text-[14px] font-semibold text-on-primary">
@@ -187,7 +187,7 @@ export function DevnetPanel() {
               Get 100 test USDC
             </Action>
             <Action onClick={() => run("buy")} busy={busy === "buy"} disabled={!!busy || (state.usdc ?? 0) < cfg.seat.priceUsdc} icon={<WalletIcon className="size-4" />} primary>
-              Buy 1 Seat · {cfg.seat.priceUsdc} dUSDC
+              Take a Seat · {cfg.seat.priceUsdc} dUSDC
             </Action>
             <Action onClick={() => run("refund")} busy={busy === "refund"} disabled={!!busy || !(state.seats ?? 0)} icon={<RotateCcw className="size-4" />}>
               Simulate breach → refund
@@ -209,7 +209,7 @@ export function DevnetPanel() {
       ) : null}
       {owner ? (
         <div className="mt-3 flex items-start justify-between gap-3">
-          <p className="text-[11.5px] text-tertiary">Phantom → Settings → Developer settings → Testnet mode → Solana Devnet, to see the Seat in your wallet.</p>
+          <p className="text-[12px] text-tertiary">Phantom → Settings → Developer settings → Testnet mode → Solana Devnet, to see the Seat in your wallet.</p>
           <button type="button" onClick={disconnect} className="shrink-0 rounded-full border border-border px-3 py-1 text-[12px] font-semibold text-secondary transition-colors hover:border-border-strong hover:text-text">
             Disconnect
           </button>
@@ -249,7 +249,7 @@ function EscrowFeed({ feed }: { feed: Feed | null }) {
   return (
     <div className="mt-5 border-t border-border pt-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="flex items-center gap-2 text-[13.5px] font-semibold">
+        <h3 className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-secondary">
           <span className="live-dot" /> Escrow activity
         </h3>
         {feed ? <span className="text-[12px] text-secondary">In escrow <b className="tnum text-text">{feed.inEscrow.toFixed(2)}</b> dUSDC</span> : null}
@@ -267,7 +267,7 @@ function EscrowFeed({ feed }: { feed: Feed | null }) {
                 <a href={explorer("tx", e.signature)} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-2 text-[12.5px] hover:text-primary-text">
                   <span className="min-w-0 truncate">{k.label}</span>
                   <span className="flex shrink-0 items-center gap-2">
-                    {e.amount ? <span className={cn("tnum font-semibold", k.tone)}>{k.sign}{e.amount.toFixed(2)}</span> : null}
+                    {e.amount ? <span className={cn("tnum font-mono", k.tone)}>{k.sign}{e.amount.toFixed(2)}</span> : null}
                     <span className="w-14 text-right text-tertiary">{ago(e.time)}</span>
                     <ArrowUpRight className="size-3.5 text-tertiary" />
                   </span>
@@ -284,8 +284,8 @@ function EscrowFeed({ feed }: { feed: Feed | null }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-bg-subtle px-2 py-2.5">
-      <div className="text-[11px] text-tertiary">{label}</div>
-      <div className="mt-0.5 text-[15px] font-semibold tracking-[-0.02em]">{value}</div>
+      <div className="text-[12px] text-tertiary">{label}</div>
+      <div className="tnum mt-0.5 font-mono text-[15px]">{value}</div>
     </div>
   );
 }

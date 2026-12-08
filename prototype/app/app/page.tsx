@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowRight, CheckCircle2, RotateCcw } from "@/components/common/icons";
 import { MetricTile, Money } from "@/components/common";
 import { PageHeader } from "@/components/layout/page-header";
 import { RiskEngineLog } from "@/components/risk/risk-engine-log";
@@ -23,19 +23,19 @@ export default async function FollowerOverview() {
         description="Your Seats, escrow and Risk Engine activity."
         actions={
           <Link href="/strategies" className={buttonVariants()}>
-            Find strategies
+            Explore strategies
           </Link>
         }
       />
       {p.totals.claimableRefundUsdc ? (
-        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-[22px] border border-[var(--up)]/30 bg-[var(--up)]/10 p-4 pl-5">
+        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-[20px] border border-[var(--up)]/30 bg-[var(--up)]/10 p-4 pl-5">
           <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--up)]/15 text-up">
             <RotateCcw className="size-[18px]" />
           </span>
           <p className="flex-1 text-[14px]">
             <b className="text-up">Refund available:</b> Gold Breakout breached its Seat Contract. {fmtMoney(p.totals.claimableRefundUsdc, { currency: "USDC" })} can be claimed from escrow.
           </p>
-          <Link href="/app/wallet" className={buttonVariants({ size: "sm", className: "bg-[var(--up)] text-white hover:bg-[var(--up)] hover:opacity-90" })}>
+          <Link href="/app/wallet" className={buttonVariants({ size: "sm", variant: "success" })}>
             Claim refund
           </Link>
         </div>

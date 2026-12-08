@@ -1,5 +1,5 @@
 "use client";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/common/icons";
 import { useMemo, useState } from "react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { fmtPct, monthNames } from "@/lib/format";
@@ -129,15 +129,15 @@ export function DailyCalendar({ data }: { data: NavPoint[] }) {
                     !c ? (
                       <td key={ci} />
                     ) : c.r === undefined ? (
-                      <td key={ci} className="h-11 rounded-md bg-bg-subtle p-1 align-top text-[10px] text-disabled md:h-14 md:p-1.5 md:text-[11px]">
+                      <td key={ci} className="h-11 rounded-md bg-bg-subtle p-1 align-top text-[12px] text-disabled md:h-14 md:p-1.5 md:text-[12px]">
                         {c.day}
                       </td>
                     ) : (
                       <td key={ci} className="p-0">
                         <Tooltip asChild content={`${c.date}: ${signed(c.r)} on the day`}>
                           <div tabIndex={0} className="h-11 w-full rounded-md p-1 text-left md:h-14 md:p-1.5" style={cellStyle(c.r)}>
-                            <div className="text-[10px] font-medium text-secondary md:text-[11px]">{c.day}</div>
-                            <div className="tnum mt-0.5 text-[10px] font-semibold tracking-[-0.02em] md:mt-1 md:text-[12px] md:tracking-normal">
+                            <div className="text-[12px] font-medium text-secondary md:text-[12px]">{c.day}</div>
+                            <div className="tnum mt-0.5 text-[12px] font-semibold tracking-[-0.02em] md:mt-1 md:text-[12px] md:tracking-normal">
                               {signed(c.r, 1).replace("%", "")}
                               <span className="hidden md:inline">%</span>
                             </div>
@@ -146,7 +146,7 @@ export function DailyCalendar({ data }: { data: NavPoint[] }) {
                       </td>
                     ),
                   )}
-                  <td className={cn("tnum h-11 rounded-md bg-bg-subtle text-center text-[10px] font-bold md:h-14 md:text-[12px]", rs.length ? (wk >= 0 ? "text-up" : "text-down") : "text-disabled")}>
+                  <td className={cn("tnum h-11 rounded-md bg-bg-subtle text-center text-[12px] font-bold md:h-14 md:text-[12px]", rs.length ? (wk >= 0 ? "text-up" : "text-down") : "text-disabled")}>
                     {rs.length ? signed(wk, 1) : "—"}
                   </td>
                 </tr>

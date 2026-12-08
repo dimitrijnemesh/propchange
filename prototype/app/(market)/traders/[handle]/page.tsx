@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, CalendarDays, IdCard } from "lucide-react";
-import { Avatar, Delta, MetricTile } from "@/components/common";
+import { Archive, CalendarDays, IdCard } from "@/components/common/icons";
+import { Delta, MetricTile } from "@/components/common";
 import { EpochTimeline } from "@/components/contract/epoch-timeline";
 import { PageHeader } from "@/components/layout/page-header";
 import { ComplianceBadge, VerificationBadge } from "@/components/market/badges";
 import { FollowButton } from "@/components/market/follow-button";
-import { StrategyCard } from "@/components/market/strategy-card";
+import { StrategyCard, avatarGradient, initials } from "@/components/market/strategy-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { getTrader, getTraders } from "@/lib/mock-api";
@@ -45,7 +45,9 @@ export default async function TraderPage({ params }: { params: Promise<{ handle:
       <PageHeader crumbs={[{ label: "Strategies", href: "/strategies" }, { label: "Traders" }, { label: t.handle }]} title="" className="pb-0" />
       <Card>
         <CardBody className="flex flex-col gap-6 md:flex-row md:items-start">
-          <Avatar name={t.handle} size={80} className="text-[28px]" />
+          <span className="grid size-20 shrink-0 place-items-center rounded-full text-[28px] font-semibold text-[#0b0d22]" style={{ background: avatarGradient(t.handle) }}>
+            {initials(t.handle)}
+          </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h1 className="text-h1">{t.name}</h1>

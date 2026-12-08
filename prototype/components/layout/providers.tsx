@@ -16,12 +16,15 @@ interface AppState {
   /** True when the address came from a real Phantom wallet. */
   walletReal: boolean;
   redUp: boolean;
+  /** Colour-blind mode: rise/fall shown as blue/grey (plus ▲▼). */
+  cvd: boolean;
   logIn: () => void;
   logOut: () => void;
   /** Resolves to the connected address, or null if the user rejected the Phantom popup. */
   connectWallet: () => Promise<string | null>;
   disconnectWallet: () => void;
   setRedUp: (v: boolean) => void;
+  setCvd: (v: boolean) => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -68,6 +71,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [walletAddress, setWalletAddress] = useState(DEMO_WALLET);
   const [walletReal, setWalletReal] = useState(false);
   const [redUp, setRedUpState] = useState(false);
+  const [cvd, setCvdState] = useState(false);
 
   useEffect(() => {
     const authed = readCookie("pc_auth") === "1";
@@ -89,6 +93,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const ru = readCookie("pc_updown") === "red-up";
     setRedUpState(ru);
     if (ru) document.documentElement.dataset.updown = "red-up";
+    const cb = readCookie("pc_cvd") === "on";
+    setCvdState(cb);
+    if (cb) document.documentElement.dataset.cvd = "on";
   }, []);
 
   const logIn = useCallback(() => {
@@ -136,6 +143,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (v) document.documentElement.dataset.updown = "red-up";
     else delete document.documentElement.dataset.updown;
   }, []);
+  const setCvd = useCallback((v: boolean) => {
+    setCvdState(v);
+    writeCookie("pc_cvd", v ? "on" : null);
+    if (v) document.documentElement.dataset.cvd = "on";
+    else delete document.documentElement.dataset.cvd;
+  }, []);
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
@@ -149,11 +162,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
               walletAddress,
               walletReal,
               redUp,
+              cvd,
               logIn,
               logOut,
               connectWallet,
               disconnectWallet,
               setRedUp,
+              setCvd,
             }}
           >
             {children}

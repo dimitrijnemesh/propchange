@@ -14,16 +14,14 @@ export function fmtMoney(
   const abs = Math.abs(n);
   let body: string;
   if (compact) {
-    if (abs >= 1_000_000) body = `${trim(abs / 1_000_000)}M`;
-    else if (abs >= 1_000) body = `${trim(abs / 1_000)}k`;
+    // v2: capital suffix, always 2 decimals — $1.00K · $10.50K · $2.40M · $1.64B
+    if (abs >= 1e9) body = `${(abs / 1e9).toFixed(2)}B`;
+    else if (abs >= 1e6) body = `${(abs / 1e6).toFixed(2)}M`;
+    else if (abs >= 1e3) body = `${(abs / 1e3).toFixed(2)}K`;
     else body = fmtNumber(abs, 0);
   } else body = fmtNumber(abs, digits);
   const sign = neg ? MINUS : "";
   return currency === "USD" ? `${sign}$${body}` : `${sign}${body} USDC`;
-}
-
-function trim(n: number) {
-  return n.toFixed(n >= 100 ? 0 : 1).replace(/\.0$/, "");
 }
 
 /** Percent from a fraction (0.384 → "+38.4%"). */

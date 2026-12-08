@@ -1,5 +1,5 @@
 "use client";
-import { Check } from "lucide-react";
+import { Check } from "@/components/common/icons";
 import { createContext, useContext, useState } from "react";
 import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownTrigger } from "@/components/ui/dropdown";
 import { CURRENCIES, CURRENCY_COOKIE, type CurrencyCode, fmtPrice } from "@/lib/currency";

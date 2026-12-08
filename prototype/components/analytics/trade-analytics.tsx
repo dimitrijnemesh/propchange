@@ -21,13 +21,13 @@ import { fmtDateTime, fmtPct } from "@/lib/format";
 import type { TradeStats } from "@/lib/trade-stats";
 import { cn } from "@/lib/utils";
 
-const axis = { tickLine: false, axisLine: false, fontSize: 11 } as const;
+const axis = { tickLine: false, axisLine: false, fontSize: 12 } as const;
 const R = (x: number, d = 2) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}R`;
 const hrs = (h: number) => (h < 24 ? `${h.toFixed(1)}h` : `${(h / 24).toFixed(1)}d`);
 
 function TipBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md bg-[#131417] px-3 py-2 text-xs leading-[18px] text-[#EAECEF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
+    <div className="rounded-md bg-[#161C47] px-3 py-2 text-xs leading-[18px] text-[#EAEDFF] shadow-md dark:border dark:border-border dark:bg-bg-muted">
       {children}
     </div>
   );
@@ -54,7 +54,7 @@ function Kpi({
   tone?: "up" | "down" | "warning";
 }) {
   return (
-    <div className="min-w-0 rounded-[22px] border border-border bg-surface p-4">
+    <div className="min-w-0 rounded-[20px] border border-border bg-surface p-4">
       <div className="flex items-center gap-1.5 text-caption text-secondary">
         <span className="truncate">{label}</span>
         <InfoTip content={info} label={`About ${label}`} />
@@ -76,7 +76,7 @@ function Kpi({
 
 function ChartCard({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+    <section className="min-w-0 rounded-[20px] border border-border bg-surface p-5 shadow-sm">
       <h3 className="text-h3">{title}</h3>
       {desc ? <p className="mb-4 mt-0.5 text-secondary">{desc}</p> : <div className="mb-4" />}
       {children}
@@ -253,7 +253,7 @@ export function TradeAnalytics({ t, flags }: { t: TradeStats; flags: string[] })
                     ) : null
                   }
                 />
-                <ReferenceLine y={t.avgRiskPct} stroke="var(--warning)" strokeDasharray="4 4" label={{ value: "avg", position: "insideTopRight", fill: "var(--warning)", fontSize: 11 }} />
+                <ReferenceLine y={t.avgRiskPct} stroke="var(--warning)" strokeDasharray="4 4" label={{ value: "avg", position: "insideTopRight", fill: "var(--warning)", fontSize: 12 }} />
                 <Scatter dataKey="risk" fill="var(--chart-nav)" fillOpacity={0.55} isAnimationActive={false} shape={(p: { cx?: number; cy?: number }) => <circle cx={p.cx} cy={p.cy} r={2.2} fill="var(--chart-nav)" fillOpacity={0.6} />} />
               </ComposedChart>
             </ResponsiveContainer>

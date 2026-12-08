@@ -39,14 +39,14 @@ export default async function SeatsPage() {
 
       <section className="mt-12">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-[22px] font-semibold tracking-[-0.02em]">{t("seats.map")}</h2>
+          <h2 className="font-display text-[28px] font-semibold leading-tight">{t("seats.map")}</h2>
           <span className="tnum text-[12px] text-tertiary">7d · −8% … +8%</span>
         </div>
         <SeatHeatmap rows={rows.filter((r) => r.state !== "paused")} />
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-4 text-[22px] font-semibold tracking-[-0.02em]">{t("seats.all")}</h2>
+        <h2 className="mb-4 font-display text-[28px] font-semibold leading-tight">{t("seats.all")}</h2>
         <SeatMarketTable rows={rows} />
       </section>
     </div>

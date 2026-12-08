@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, SearchX } from "lucide-react";
+import { ChevronLeft, ChevronRight, SearchX } from "@/components/common/icons";
 import { Suspense } from "react";
 import { EmptyState } from "@/components/common";
 import { FilterBar } from "@/components/market/filter-bar";

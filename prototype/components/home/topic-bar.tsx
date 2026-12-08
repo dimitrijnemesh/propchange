@@ -1,4 +1,4 @@
-import { Flame, Hourglass, ShieldCheck, Sparkles, Trophy, TrendingDown } from "lucide-react";
+import { Flame, Hourglass, ShieldCheck, Sparkles, Trophy, TrendingDown } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
@@ -41,7 +41,7 @@ export async function TopicBar({ counts }: { counts: { all: number; free: number
             >
               {"icon" in tp && tp.icon ? <tp.icon className={cn("size-3.5", "live" in tp ? "text-primary-text" : "text-tertiary")} strokeWidth={1.75} /> : null}
               {tp.label}
-              {"n" in tp && tp.n != null ? <span className="tnum text-[11.5px] text-tertiary">{tp.n}</span> : null}
+              {"n" in tp && tp.n != null ? <span className="tnum text-[12px] text-tertiary">{tp.n}</span> : null}
             </Link>
           ),
         )}

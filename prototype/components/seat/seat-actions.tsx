@@ -1,5 +1,5 @@
 "use client";
-import { OctagonX, RefreshCw, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { OctagonX, RefreshCw, RotateCcw, SlidersHorizontal } from "@/components/common/icons";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -44,7 +44,7 @@ export function SeatActions({ refunded, slug, name, refund = 0, rule = "" }: { r
       <Button size="sm" variant="outline" onClick={() => toast({ kind: "info", title: "Renewal scheduled", body: `${name} will renew at the next Epoch price.` })}>
         <RefreshCw /> Renew
       </Button>
-      <Button size="sm" variant={stopped ? "secondary" : "outline"} className={stopped ? "" : "text-danger"} onClick={() => (stopped ? (setStopped(false), toast({ kind: "success", title: "Copying resumed" })) : setConfirm(true))}>
+      <Button size="sm" variant={stopped ? "secondary" : "danger-ghost"} onClick={() => (stopped ? (setStopped(false), toast({ kind: "success", title: "Copying resumed" })) : setConfirm(true))}>
         <OctagonX /> {stopped ? "Resume copying" : "Stop copying"}
       </Button>
       <Dialog open={confirm} onOpenChange={setConfirm}>

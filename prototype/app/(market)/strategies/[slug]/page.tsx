@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, CheckCircle2, Clock, Info, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Info, ShieldCheck } from "@/components/common/icons";
 import { CapacityPanel } from "@/components/analytics/capacity-panel";
 import { DailyCalendar } from "@/components/analytics/daily-calendar";
 import { MonteCarlo } from "@/components/analytics/monte-carlo";
@@ -120,7 +120,24 @@ export default async function StrategyPage({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-7">
+        {/* v2: Epochs kept is the headline number of a strategy (README-v2 decision) */}
+        <div className="col-span-2 rounded-[20px] border border-border bg-surface p-5 md:col-span-3 xl:col-span-2">
+          <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">Epochs kept</div>
+          <div className="mt-2 font-display text-[56px] font-medium leading-none tracking-[-2px] md:text-[64px]">
+            {s.compliance.kept}/{s.compliance.settled}
+          </div>
+          <div className="mt-3 flex gap-1" aria-hidden>
+            {s.epochs
+              .filter((e) => e.outcome !== "running" && e.outcome !== "upcoming")
+              .map((e) => (
+                <span key={e.index} className={cn("h-3 flex-1 rounded-[4px] opacity-85", e.outcome === "breach_hard" ? "bg-down" : e.outcome === "breach_soft" ? "bg-warning" : "bg-up")} />
+              ))}
+          </div>
+          <div className="mt-2 text-[13px] text-secondary">
+            {s.state === "rookie" ? "Rookie stage" : `${Math.round((s.compliance.kept / Math.max(1, s.compliance.settled)) * 100)}% of Epochs kept the Seat Contract`}
+          </div>
+        </div>
         <MetricTile
           label={short ? "Return (all)" : "Return 12m"}
           value={<Delta value={short ? m.returnAll : m.return12m} />}
@@ -129,16 +146,6 @@ export default async function StrategyPage({
         />
         <MetricTile label="Max drawdown" value={<Pct value={m.maxDrawdown} />} sub={`Current ${fmtPct(m.currentDrawdown)}`} info="Largest peak-to-trough decline of the NAV." />
         <MetricTile label="Sortino" value={<span className="tnum">{m.sortino.toFixed(2)}</span>} sub={`Sharpe ${m.sharpe.toFixed(2)} · PSR ${m.psr.toFixed(2)}`} info="Return per unit of downside volatility, annualized." />
-        <MetricTile
-          label="Compliance"
-          value={
-            <span className="tnum">
-              {s.compliance.kept}/{s.compliance.settled}
-            </span>
-          }
-          sub={s.state === "rookie" ? "Rookie stage" : `${Math.round((s.compliance.kept / s.compliance.settled) * 100)}% of Epochs kept`}
-          info="Number of settled Epochs where the trader kept the Seat Contract."
-        />
         <MetricTile
           label="Risk score"
           value={<span className="tnum">{m.riskScore}</span>}

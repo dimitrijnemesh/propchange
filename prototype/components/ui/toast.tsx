@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { CheckCircle2, Info, X, XCircle } from "@/components/common/icons";
 import { createContext, useCallback, useContext, useState } from "react";
 import { cn } from "@/lib/utils";
 

@@ -1,7 +1,7 @@
 "use client";
 import * as Sw from "@radix-ui/react-switch";
 import * as Cb from "@radix-ui/react-checkbox";
-import { Check } from "lucide-react";
+import { Check } from "@/components/common/icons";
 import { cn } from "@/lib/utils";
 
 export function Switch({
@@ -50,7 +50,7 @@ export function Checkbox({
       )}
     >
       <Cb.Indicator>
-        <Check className="size-3.5 text-white" strokeWidth={3} />
+        <Check className="size-3.5 text-on-primary" strokeWidth={3} />
       </Cb.Indicator>
     </Cb.Root>
   );

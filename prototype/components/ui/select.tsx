@@ -1,6 +1,6 @@
 "use client";
 import * as M from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "@/components/common/icons";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export const Select = React.forwardRef<
         disabled={disabled}
         aria-label={rest["aria-label"]}
         className={cn(
-          "group flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-transparent bg-bg-subtle px-3 text-left text-sm text-text outline-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-primary",
+          "group flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[12px] border border-border-strong bg-bg px-3.5 dark:bg-[rgba(234,237,255,0.04)] text-left text-sm text-text outline-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-primary",
           className,
         )}
       >

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle } from "@/components/common/icons";
 import { Delta, Pct } from "@/components/common";
 import { PageHeader } from "@/components/layout/page-header";
 import { ComplianceBadge, StateBadge } from "@/components/market/badges";
@@ -25,7 +25,7 @@ export default async function TraderStrategies() {
           </Link>
         }
       />
-      <div className="scroll-thin overflow-x-auto rounded-[22px] border border-border bg-surface">
+      <div className="scroll-thin overflow-x-auto rounded-[20px] border border-border bg-surface">
         <table className="w-full min-w-[1000px] text-sm">
           <thead className="bg-bg-subtle text-caption text-secondary">
             <tr>

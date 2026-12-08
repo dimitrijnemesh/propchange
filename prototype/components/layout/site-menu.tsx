@@ -1,6 +1,6 @@
 "use client";
 import * as D from "@radix-ui/react-dialog";
-import { ChevronRight, LineChart, Menu } from "lucide-react";
+import { ChevronRight, LineChart, Menu } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import type { MessageKey } from "@/lib/i18n/messages";
 import Link from "next/link";
@@ -68,7 +68,7 @@ export function SiteMenu() {
           {SITE_NAV.map((sec) =>
             sec.highlight ? (
               <section key={sec.title} className="mt-5 first:mt-0">
-                <h3 className="px-3 pb-2 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-tertiary">{t(sec.title)}</h3>
+                <h3 className="px-3 pb-2 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">{t(sec.title)}</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {sec.links.map((l, i) => {
                     const Icon = i === 0 ? SeatIcon : LineChart;
@@ -96,7 +96,7 @@ export function SiteMenu() {
                         </span>
                         <span>
                           <span className={cn("block text-[14px] font-semibold", i === 0 ? "text-primary-soft-text" : "text-text")}>{t(l.label)}</span>
-                          <span className="block text-[11.5px] leading-4 text-tertiary">{t(i === 0 ? "menu.seatMarketDesc" : "menu.strategiesDesc")}</span>
+                          <span className="block text-[12px] leading-4 text-tertiary">{t(i === 0 ? "menu.seatMarketDesc" : "menu.strategiesDesc")}</span>
                         </span>
                       </Link>
                     );
@@ -117,7 +117,7 @@ export function SiteMenu() {
               </section>
             ) : (
             <section key={sec.title} className={cn("mt-5 first:mt-0", sec.mobileOnly && "lg:hidden")}>
-              <h3 className="px-3 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-tertiary">{t(sec.title)}</h3>
+              <h3 className="px-3 pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">{t(sec.title)}</h3>
               <ul>
                 {sec.links.map((l) => (
                   <li key={l.href}>
@@ -134,7 +134,7 @@ export function SiteMenu() {
 
           {app.loggedIn ? (
             <section className="mt-5 lg:hidden">
-              <h3 className="px-3 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-tertiary">{t("menu.account")}</h3>
+              <h3 className="px-3 pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">{t("menu.account")}</h3>
               <ul>
                 {ACCOUNT_LINKS.map((l) => (
                   <li key={l.href}>
@@ -149,12 +149,12 @@ export function SiteMenu() {
           ) : null}
 
           <section className="mt-5">
-            <h3 className="px-3 pb-2 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-tertiary">{t("menu.community")}</h3>
+            <h3 className="px-3 pb-2 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">{t("menu.community")}</h3>
             <SocialLinks size="sm" className="px-3" onNavigate={close} />
           </section>
 
           <section className="mt-6 space-y-2">
-            <h3 className="px-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-tertiary">{t("menu.preferences")}</h3>
+            <h3 className="px-3 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">{t("menu.preferences")}</h3>
             <div className="flex items-center justify-between rounded-md bg-bg-subtle px-3 py-2">
               <span className="text-[14px] text-secondary">{t("nav.language")}</span>
               <LanguageSwitcher full />

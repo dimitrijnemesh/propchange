@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, CalendarDays, Megaphone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Megaphone, ShieldCheck } from "@/components/common/icons";
 import { SOCIAL_ICON } from "@/components/common/social-links";
 import { PageHeader } from "@/components/layout/page-header";
 import { SOCIALS } from "@/lib/site-nav";
@@ -32,7 +32,7 @@ export default function CommunityPage() {
         {SOCIALS.map((s) => {
           const Icon = SOCIAL_ICON[s.key];
           return (
-            <section key={s.key} id={s.key} className="lift flex scroll-mt-28 flex-col rounded-[22px] border border-border bg-surface p-5 shadow-sm target:border-primary">
+            <section key={s.key} id={s.key} className="lift flex scroll-mt-28 flex-col rounded-[20px] border border-border bg-surface p-5 shadow-sm target:border-primary">
               <div className="flex items-center gap-3">
                 <span className="flex size-11 items-center justify-center rounded-full bg-primary-soft text-primary-soft-text">
                   <Icon className="size-5" strokeWidth={1.75} />
@@ -59,7 +59,7 @@ export default function CommunityPage() {
       </div>
 
       <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+        <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
           <h2 className="flex items-center gap-2 text-[18px] font-semibold">
             <CalendarDays className="size-5 text-primary-text" strokeWidth={1.75} /> Upcoming events
           </h2>
@@ -80,7 +80,7 @@ export default function CommunityPage() {
             ))}
           </ul>
         </section>
-        <section className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+        <section className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
           <h2 className="flex items-center gap-2 text-[18px] font-semibold">
             <ShieldCheck className="size-5 text-primary-text" strokeWidth={1.75} /> Community rules
           </h2>

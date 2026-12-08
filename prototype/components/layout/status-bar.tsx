@@ -64,7 +64,7 @@ export function StatusBar({ items }: { items: SearchItem[] }) {
   const clock = now ? `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())} UTC` : "--:--:-- UTC";
 
   return (
-    <div className="status-bar fixed inset-x-0 bottom-0 z-30 flex h-8 items-center border-t border-border pb-[env(safe-area-inset-bottom)] text-[11.5px] text-tertiary">
+    <div className="status-bar fixed inset-x-0 bottom-0 z-30 flex h-8 items-center border-t border-border pb-[env(safe-area-inset-bottom)] text-[12px] text-tertiary">
       {/* phone: live dot only, the ticker gets the width */}
       <span className="flex shrink-0 items-center pl-3 pr-2 lg:hidden" aria-label={t("status.operational")}>
         <span className="relative flex size-1.5">

@@ -1,5 +1,5 @@
 import { occupancyOf, seatPrice } from "./pricing";
-import type { Strategy } from "@/types/domain";
+import type { EpochOutcome, Strategy } from "@/types/domain";
 
 export const riskLevel = (score: number): "low" | "medium" | "high" =>
   score < 40 ? "low" : score < 70 ? "medium" : "high";
@@ -22,4 +22,6 @@ export type StrategyWithSpark = Strategy & {
   perf: Record<Period, number>;
   /** period shown / sorted on the current list */
   period: Period;
+  /** settled Epoch outcomes, oldest first — one tile per Epoch on cards (kept lists drop the full epochs) */
+  outcomes?: EpochOutcome[];
 };

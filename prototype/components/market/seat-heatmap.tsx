@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 function tint(chg: number) {
   const k = Math.min(1, Math.abs(chg) / 0.08);
-  const pct = Math.round(6 + k * 34);
+  const pct = Math.round(5 + k * 20); // v2: quieter tiles — colour is a hint, the ▲▼ number carries the value
   return { background: `color-mix(in srgb, ${chg >= 0 ? "var(--up)" : "var(--down)"} ${pct}%, var(--surface))` };
 }
 
@@ -34,7 +34,7 @@ export function SeatHeatmap({ rows }: { rows: SeatRow[] }) {
             <div className="truncate text-[12px] font-semibold leading-4">{r.name}</div>
             <div className="flex items-end justify-between gap-2">
               <Price value={r.price} digits={0} className="font-mono text-[14px] font-semibold leading-5" />
-              <span className={cn("tnum font-mono text-[11.5px] font-semibold", r.seatPrice7dChange >= 0 ? "text-up" : "text-down")}>
+              <span className={cn("tnum font-mono text-[12px] font-semibold", r.seatPrice7dChange >= 0 ? "text-up" : "text-down")}>
                 {fmtPct(r.seatPrice7dChange, { sign: true })}
               </span>
             </div>

@@ -1,4 +1,4 @@
-import { Bell, CircleUserRound, Grid2x2, Landmark, RotateCcw, Search, Users } from "lucide-react";
+import { Bell, CircleUserRound, Grid2x2, Landmark, RotateCcw, Search, Users } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { fmtPct } from "@/lib/format";
 import type { SeatRow } from "@/lib/mock-api";
@@ -78,7 +78,7 @@ function PhoneScreen({ hot, gainers }: { hot: SeatRow[]; gainers: SeatRow[] }) {
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <span className="rounded-full bg-bg-muted py-1.5 text-center text-[10px] font-semibold">Deposit</span>
-        <span className="rounded-full bg-primary py-1.5 text-center text-[10px] font-semibold text-on-primary">Get a seat</span>
+        <span className="rounded-full bg-primary py-1.5 text-center text-[10px] font-semibold text-on-primary">Take a Seat</span>
       </div>
 
       <div className="mt-4 grid grid-cols-5 gap-1 text-center">
@@ -144,7 +144,7 @@ function BuyScreen({ seat }: { seat: SeatRow }) {
         </div>
         <span className="inline-flex size-5 items-center justify-center rounded-full bg-bg-muted text-[10px] text-secondary">✕</span>
       </div>
-      <div className="mx-auto mt-4 w-[78%] rounded-2xl bg-gradient-to-br from-[#2848e6] to-[#5a7dff] p-3 text-white shadow-[0_18px_30px_-14px_rgba(59,99,255,0.7)]">
+      <div className="mx-auto mt-4 w-[78%] rounded-2xl bg-gradient-to-br from-[#161c47] to-[#2e3a80] p-3 text-white shadow-[0_18px_30px_-14px_rgba(22,28,71,0.6)]">
         <div className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-wider text-white/80">
           <span>{seat.symbol}</span>
           <span>Epoch seat</span>

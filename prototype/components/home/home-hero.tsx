@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/layout/providers";
 import { buttonVariants } from "@/components/ui/button";
+import { DuoKept, DuoRefund, DuoSeatPlus } from "@/components/common/duo-icons";
 import { cn } from "@/lib/utils";
+import { FACTS } from "./landing-sections";
 
 const Google = () => (
   <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
@@ -54,66 +56,80 @@ export function HomeHero({ initialLoggedIn }: { initialLoggedIn: boolean }) {
   }, []);
 
   return (
-    <section ref={ref} className="home-hero flex items-center overflow-hidden">
+    <section ref={ref} className="home-hero flex items-center overflow-x-clip lg:pb-[120px]">
       {/* phones/tablets: flat faded grid; desktop keeps only the perspective grid at the bottom of the stage */}
       <div aria-hidden className="hero-bg-grid pointer-events-none absolute inset-0 lg:hidden" />
+      {/* v2: perspective floor grid from the mock (icons/backgrounds/floor-grid.svg) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[url(/brand/v2/floor-grid-lines.svg)] bg-cover bg-bottom opacity-70 dark:hidden" />
+      {/* dark = the mock exactly: floor-grid.svg (with its own blue glow) at .55, screen-blended, over the full 760px incl. the header */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-0 hidden bg-[url(/brand/v2/floor-grid.svg)] bg-cover bg-bottom opacity-55 mix-blend-screen dark:block" />
       <HeroStage />
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col items-start gap-2 px-6 py-10 sm:flex-row sm:items-center sm:gap-4 md:gap-6 md:px-12 lg:px-20 lg:py-0">
+      {/* desktop: the four facts sit on the first screen, along the bottom of the hero (as in the mock) */}
+      <div className="absolute inset-x-0 bottom-0 z-10 hidden h-[118px] border-t border-border bg-bg/60 lg:block dark:bg-[rgba(7,8,26,0.6)]">
+        <ul className="mx-auto grid h-full max-w-[1440px] grid-cols-4">
+          {FACTS.map((f, i) => (
+            <li key={f.big} className={cn("border-r border-border pt-6", i === 0 ? "pl-20 pr-9" : "px-9", i === 3 && "border-r-0")}>
+              <div className="font-display text-[34px] font-medium leading-none tracking-[-1px]">{f.big}</div>
+              <div className="mt-2 text-[14px] text-secondary">{f.label}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-start gap-2 px-6 py-10 sm:flex-row sm:items-center sm:gap-4 md:gap-6 md:px-12 lg:items-start lg:px-20 lg:pb-0 lg:pt-[110px]">
           {/* phone: the seat sits above the headline; tablet: right next to it (the big side stage is desktop-only) */}
           <div aria-hidden className="relative hidden aspect-square shrink-0 sm:order-last sm:block sm:w-[min(340px,40vw)] lg:hidden">
             <div className="hero-glow absolute inset-[-15%]" />
-            <Image src="/brand/seat-3d.png" alt="" fill priority sizes="300px" className="hero-seat seat-shadow object-contain" />
-            <Image src="/brand/hero/coin.png" alt="" width={160} height={160} className="hero-item absolute left-[0%] top-[12%] h-auto w-[22%]" style={{ animationDuration: "5.2s" }} />
-            <Image src="/brand/hero/shield.png" alt="" width={160} height={160} className="hero-item absolute right-[0%] top-[30%] h-auto w-[24%]" style={{ animationDelay: "-3s", animationDuration: "6.4s" }} />
+            <Image src="/brand/v2/seat-3d-periwinkle.png" alt="" fill priority sizes="300px" className="hero-seat seat-shadow object-contain" />
+            <Image src="/brand/v2/coin-periwinkle.png" alt="" width={160} height={160} className="hero-item absolute left-[0%] top-[12%] h-auto w-[22%]" style={{ animationDuration: "5.2s" }} />
+            <Image src="/brand/v2/shield-periwinkle.png" alt="" width={160} height={160} className="hero-item absolute right-[0%] top-[30%] h-auto w-[24%]" style={{ animationDelay: "-3s", animationDuration: "6.4s" }} />
           </div>
-        <div className="relative w-full max-w-[540px] sm:min-w-0 sm:flex-1">
+        <div className="relative z-10 w-full max-w-[540px] sm:min-w-0 sm:flex-1 lg:max-w-[640px]">
           {/* phone: space on top for a big seat on the right; the headline tucks in beside its lower half */}
           <div aria-hidden className="pointer-events-none relative -mb-12 -mr-8 -mt-8 ml-auto aspect-square w-[min(250px,66vw)] sm:hidden">
             <div className="hero-glow absolute inset-[-20%]" />
-            <Image src="/brand/seat-3d.png" alt="" fill priority sizes="250px" className="hero-seat seat-shadow object-contain" />
+            <Image src="/brand/v2/seat-3d-periwinkle.png" alt="" fill priority sizes="250px" className="hero-seat seat-shadow object-contain" />
             {/* small 3D items fill the empty space left of the seat and by its legs */}
-            <Image src="/brand/hero/card.png" alt="" width={120} height={120} className="hero-item absolute left-[-46%] top-[2%] h-auto w-[22%]" style={{ animationDelay: "-4.2s", animationDuration: "7s" }} />
-            <Image src="/brand/hero/coin.png" alt="" width={120} height={120} className="hero-item absolute left-[-26%] top-[38%] h-auto w-[20%]" style={{ animationDelay: "-1.2s", animationDuration: "5.2s" }} />
-            <Image src="/brand/hero/shield.png" alt="" width={120} height={120} className="hero-item absolute right-[10%] top-[72%] h-auto w-[20%]" style={{ animationDelay: "-3s", animationDuration: "6.4s" }} />
+            <Image src="/brand/v2/card-periwinkle.png" alt="" width={120} height={120} className="hero-item absolute left-[-46%] top-[2%] h-auto w-[22%]" style={{ animationDelay: "-4.2s", animationDuration: "7s" }} />
+            <Image src="/brand/v2/coin-periwinkle.png" alt="" width={120} height={120} className="hero-item absolute left-[-26%] top-[38%] h-auto w-[20%]" style={{ animationDelay: "-1.2s", animationDuration: "5.2s" }} />
+            <Image src="/brand/v2/shield-periwinkle.png" alt="" width={120} height={120} className="hero-item absolute right-[10%] top-[72%] h-auto w-[20%]" style={{ animationDelay: "-3s", animationDuration: "6.4s" }} />
           </div>
-          <h1 className="relative text-[36px] font-semibold min-[400px]:text-[40px] leading-[1.02] tracking-[-0.03em] md:text-[64px]">
-            Take a Seat.
+          <p className="relative mb-3 flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text md:mb-5 lg:mb-[22px] dark:text-accent">
+            <i className="size-2 rounded-full bg-up shadow-[0_0_0_4px_rgba(61,220,151,0.18)]" /> Live on Solana devnet
+          </p>
+          {/* v2 hero D: lowercase display, second line in the accent */}
+          <h1 className="relative font-display text-[44px] font-semibold leading-[0.98] min-[400px]:text-[48px] md:text-[80px] lg:text-[100px] lg:leading-[0.95] lg:tracking-[-3px]">
+            take a seat.
             <br />
-            <span className="brand-text-gradient">Copy. Earn.</span>
+            <span className="text-primary-text dark:text-accent">copy. earn.</span>
           </h1>
-          <p className="relative mt-5 text-[17px] leading-7 text-secondary">Copy verified traders in your own account. Rules broken? Your fee comes back.</p>
+          <p className="relative mt-4 max-w-[440px] text-[17px] leading-[1.5] text-secondary md:mt-6 md:text-[18px] lg:mt-[26px] lg:max-w-[540px] lg:text-[21px] lg:leading-[1.45]">Copy verified traders in your own exchange account. Rules broken? Your Seat fee comes back.</p>
 
+          <form
+            className="mt-6 flex max-w-[480px] flex-col gap-2 rounded-[28px] border border-border-strong bg-surface/60 p-1.5 backdrop-blur sm:flex-row sm:rounded-full md:mt-8 lg:mt-9 lg:h-[76px] lg:w-[620px] lg:max-w-none lg:items-center lg:bg-[rgba(234,237,255,0.07)] lg:p-2 lg:pl-[30px]"
+            onSubmit={(e) => {
+              e.preventDefault();
+              router.push(loggedIn ? "/strategies" : `/signup${email ? `?email=${encodeURIComponent(email)}` : ""}`);
+            }}
+          >
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              aria-label="Email"
+              className="h-11 w-full min-w-0 shrink-0 rounded-full bg-transparent px-4 text-[15px] text-text outline-none placeholder:text-tertiary sm:w-auto sm:flex-1 lg:px-0 lg:text-[20px]"
+            />
+            <button type="submit" className={cn(buttonVariants({ size: "lg" }), "h-11 gap-2 rounded-full px-6 text-[15px] font-semibold lg:h-[60px] lg:px-7 lg:text-[17px]")}>
+              <span aria-hidden className="font-sans">{"\uE000"}</span> Take a Seat
+            </button>
+          </form>
           {loggedIn ? (
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/strategies" className={buttonVariants({ size: "lg" })}>
-                Explore strategies
-              </Link>
-              <Link href="/app" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                My portfolio
-              </Link>
-            </div>
+            <Link href="/app" className="mt-4 inline-block text-[14px] font-semibold text-primary-text hover:underline lg:hidden dark:text-accent">
+              My portfolio →
+            </Link>
           ) : (
-            <>
-              <form
-                className="mt-8 flex max-w-[480px] flex-col gap-3 sm:flex-row"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  router.push(`/signup${email ? `?email=${encodeURIComponent(email)}` : ""}`);
-                }}
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
-                  aria-label="Email"
-                  className="h-12 w-full min-w-0 shrink-0 rounded-md border sm:w-auto sm:flex-1 border-border-strong bg-transparent px-4 text-[15px] text-text outline-none transition-colors placeholder:text-tertiary hover:border-text/40 focus:border-primary"
-                />
-                <button type="submit" className={cn(buttonVariants({ size: "lg" }), "h-12 px-7 text-[15px]")}>
-                  Sign up
-                </button>
-              </form>
-              <div className="mt-5 flex items-center gap-3">
+            <div className="lg:hidden">
+              <div className="mt-4 flex items-center gap-3 md:mt-5">
                 <span className="text-caption text-tertiary">Or continue with</span>
                 {[
                   { label: "Google", I: Google },
@@ -123,19 +139,19 @@ export function HomeHero({ initialLoggedIn }: { initialLoggedIn: boolean }) {
                     key={label}
                     href="/signup"
                     aria-label={`Continue with ${label}`}
-                    className="inline-flex size-11 items-center justify-center rounded-md border border-border-strong text-text transition-colors hover:bg-bg-muted"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-border-strong text-text transition-colors hover:bg-bg-muted"
                   >
                     <I />
                   </Link>
                 ))}
               </div>
-              <p className="mt-6 text-[14px] text-secondary">
+              <p className="mt-4 text-[14px] text-secondary md:mt-6">
                 Already have an account?{" "}
                 <Link href="/login" className="font-semibold text-primary-text hover:underline">
                   Log in
                 </Link>
               </p>
-            </>
+            </div>
           )}
         </div>
       </div>
@@ -143,37 +159,74 @@ export function HomeHero({ initialLoggedIn }: { initialLoggedIn: boolean }) {
   );
 }
 
-const ITEMS = [
-  { src: "/brand/hero/coin.png", cls: "left-[4%] top-[14%] w-[22%]", delay: "-1.2s", dur: "5.2s" },
-  { src: "/brand/hero/shield.png", cls: "right-[2%] top-[30%] w-[24%]", delay: "-3s", dur: "6.4s" },
-  { src: "/brand/hero/chart.png", cls: "left-[0%] bottom-[14%] w-[24%]", delay: "-2.1s", dur: "5.8s" },
-  { src: "/brand/hero/card.png", cls: "right-[10%] top-[2%] w-[18%]", delay: "-4.2s", dur: "7s" },
-];
+type FeedEvent = { signature: string; time: number | null; kind: "buy" | "refund" | "settle" | "escrow"; amount: number };
+const EVENT_TEXT: Record<FeedEvent["kind"], { title: string; sub: string; tone: string }> = {
+  buy: { title: "Seat bought", sub: "dUSDC into escrow", tone: "text-text" },
+  refund: { title: "Refund paid", sub: "breach · fee back to follower", tone: "text-up" },
+  settle: { title: "Epoch kept", sub: "75% trader · 25% platform", tone: "text-up" },
+  escrow: { title: "Escrow transfer", sub: "Solana devnet", tone: "text-text" },
+};
 
-/** Right-hand stage: blue glow + perspective grid, the 3D seat, and small 3D items floating around it. */
+const EVENT_CARD: Record<FeedEvent["kind"], { title: string; detail: string; line2: string }> = {
+  buy: { title: "Seat bought", detail: "ALTCMOME-E9", line2: "devnet transaction" },
+  refund: { title: "Refund paid", detail: "breach simulated", line2: "dUSDC back to holder" },
+  settle: { title: "Epoch kept", detail: "75 / 25", line2: "paid to trader and platform" },
+  escrow: { title: "Escrow transfer", detail: "ALTCMOME-E9", line2: "devnet transaction" },
+};
+
+/** Two floating cards with the latest REAL devnet escrow events (no invented activity), placed as in the mock. */
+function LiveCards() {
+  const [events, setEvents] = useState<FeedEvent[]>([]);
+  useEffect(() => {
+    fetch("/api/devnet?feed=1", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const evs: FeedEvent[] = (j?.events ?? []).filter((e: FeedEvent) => e.kind !== "escrow");
+        // mock: a purchase on the left, an outcome (refund / kept) on the right
+        const buy = evs.find((e) => e.kind === "buy");
+        const outcome = evs.find((e) => e.kind !== "buy");
+        setEvents([buy, outcome].filter(Boolean) as FeedEvent[]);
+      })
+      .catch(() => {});
+  }, []);
+  const slot = (e: FeedEvent) => (e.kind === "buy" ? { left: 690, top: 470 } : { right: 60, top: 410 });
+  return (
+    <>
+      {events.map((e, i) => {
+        const c = EVENT_CARD[e.kind];
+        return (
+          <a
+            key={e.signature}
+            href={`https://explorer.solana.com/tx/${e.signature}?cluster=devnet`}
+            target="_blank"
+            rel="noreferrer"
+            className="hero-float hero-live-card pointer-events-auto absolute z-20 flex w-[350px] items-center gap-3 rounded-[18px] border border-border-strong bg-surface/90 px-4 py-3.5 backdrop-blur-[8px]"
+            style={{ ...slot(e), animationDelay: `${-i * 2.6}s` }}
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-[rgba(159,176,242,0.14)] text-primary-text dark:text-accent">
+              {e.kind === "buy" ? <DuoSeatPlus className="size-[22px]" /> : e.kind === "refund" ? <DuoRefund className="size-[22px]" /> : <DuoKept className="size-[22px]" />}
+            </span>
+            <span className="whitespace-nowrap text-[14px] leading-[1.35] text-secondary">
+              <b className="font-semibold text-text">{c.title}</b> · {c.detail}
+              <br />
+              {c.line2}
+            </span>
+            <span className="ml-auto whitespace-nowrap font-mono text-[12px] text-primary-text dark:text-accent">Explorer ↗</span>
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+/** Right-hand stage: soft glow + perspective grid, the 3D seat, and live devnet event cards around it. */
 function HeroStage() {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-y-0 hidden w-[54vw] max-w-[900px] lg:block"
-      style={{ right: "max(0%, calc((100vw - 1440px) / 2))" }}
-    >
-      <div className="hero-glow absolute inset-0" />
-      <div className="hero-grid absolute inset-x-[-10%] bottom-0 h-[58%]" />
-      <div className="absolute left-1/2 top-1/2 aspect-square w-[min(470px,33vw)] -translate-x-1/2 -translate-y-1/2">
-        <Image src="/brand/seat-3d.png" alt="" fill priority sizes="470px" className="hero-seat seat-shadow object-contain" />
-        {ITEMS.map((it) => (
-          <Image
-            key={it.src}
-            src={it.src}
-            alt=""
-            width={320}
-            height={320}
-            className={`hero-item absolute h-auto ${it.cls}`}
-            style={{ animationDelay: it.delay, animationDuration: it.dur }}
-          />
-        ))}
+    <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[1440px] -translate-x-1/2 lg:block">
+      <div className="absolute right-[120px] top-[157px] aspect-square w-[500px]">
+        <Image src="/brand/v2/seat-3d-periwinkle.png" alt="" fill priority sizes="500px" className="hero-seat seat-shadow object-contain" />
       </div>
+      <LiveCards />
     </div>
   );
 }

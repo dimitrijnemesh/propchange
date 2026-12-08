@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/common/icons";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({
@@ -38,10 +38,10 @@ export function PageHeader({
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="text-[34px] font-bold leading-[1.05] tracking-[-0.045em] md:text-[48px]">{title}</h1>
+            <h1 className="font-display text-[36px] font-semibold leading-[1.02] md:text-[56px]">{title}</h1>
             {badges ? <div className="flex flex-wrap items-center gap-1.5">{badges}</div> : null}
           </div>
-          {description ? <div className="mt-2 text-secondary">{description}</div> : null}
+          {description ? <div className="mt-3 max-w-[640px] text-[16px] leading-[1.5] text-secondary md:text-[18px]">{description}</div> : null}
         </div>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>

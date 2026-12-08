@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(60% 80% at 85% 10%, rgba(56,97,251,0.35), transparent 70%), #0A0A0C",
-          color: "#EAECEF",
+          background: "radial-gradient(60% 80% at 85% 10%, rgba(159,176,242,0.3), transparent 70%), #07081A",
+          color: "#EAEDFF",
           fontFamily: "sans-serif",
         }}
       >
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
             ))}
           </svg>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 600 }}>
-            <span style={{ color: "#5B7FFF" }}>Prop</span>Change
+            <span style={{ color: "#9FB0F2" }}>Prop</span>Change
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 30, color: "#9A9EA8" }}>The first Seat Market · Verified traders · On Solana</div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 24, color: "#767A85" }}>
-          <span style={{ color: "#5B7FFF" }}>●</span> Seat Market · Seat Contracts · Risk Engine
+          <span style={{ color: "#9FB0F2" }}>●</span> Seat Market · Seat Contracts · Risk Engine
         </div>
       </div>
     ),

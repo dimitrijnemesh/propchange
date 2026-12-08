@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Landmark, ShieldAlert } from "lucide-react";
+import { Landmark, ShieldAlert } from "@/components/common/icons";
 import { BondTopUp } from "@/components/app/bond-topup";
 import { MetricTile, Money } from "@/components/common";
 import { PageHeader } from "@/components/layout/page-header";

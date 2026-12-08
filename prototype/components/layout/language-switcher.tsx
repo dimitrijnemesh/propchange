@@ -1,5 +1,5 @@
 "use client";
-import { Check, Globe } from "lucide-react";
+import { Check, Globe } from "@/components/common/icons";
 import { useState } from "react";
 import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownTrigger } from "@/components/ui/dropdown";
 import { LOCALES, LOCALE_COOKIE, type Locale } from "@/lib/i18n/locales";

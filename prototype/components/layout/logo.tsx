@@ -41,9 +41,9 @@ export function Logo({
         className={cn("inline-flex items-center gap-2 text-text dark:text-white", className)}
         aria-label="PropChange home"
       >
-        <LogoMark size={19} />
-        <span className="font-display text-[18px] font-medium leading-5 tracking-[-0.01em] min-[380px]:text-[20px]">
-          <span className="text-primary-text dark:text-white">Prop</span>Change
+        <LogoMark size={22} />
+        <span className="font-display text-[18px] font-semibold leading-5 tracking-[-0.5px] min-[380px]:text-[20px] lg:text-[22px]">
+          PropChange
         </span>
       </Link>
     );
@@ -52,7 +52,7 @@ export function Logo({
       <LogoMark size={compact ? 17 : 19} />
       {/* same Space Grotesk wordmark as the navbar logo */}
       <span className={cn("font-display font-medium leading-5 tracking-[-0.01em] text-text dark:text-white", compact ? "text-[18px]" : "text-[20px]")}>
-        <span className="text-primary-text dark:text-white">Prop</span>Change
+        PropChange
       </span>
     </Link>
   );

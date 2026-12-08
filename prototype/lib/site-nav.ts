@@ -31,6 +31,7 @@ export const SITE_NAV: NavSection[] = [
   {
     title: "menu.traders",
     links: [
+      { label: "nav.allTraders", href: "/traders" },
       { label: "nav.leaderboard", href: "/strategies?sort=compliance&view=leaderboard" },
       { label: "footer.becomeTrader", href: "/signup?role=trader" },
       { label: "footer.riskContracts", href: "/how-it-works#contract" },

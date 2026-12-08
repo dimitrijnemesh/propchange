@@ -1,5 +1,5 @@
 "use client";
-import { OctagonX, Save } from "lucide-react";
+import { OctagonX, Save } from "@/components/common/icons";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";

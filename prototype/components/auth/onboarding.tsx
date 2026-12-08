@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, ChevronLeft, Copy, LineChart, Users, Wallet } from "lucide-react";
+import { CheckCircle2, ChevronLeft, Copy, LineChart, Users, Wallet } from "@/components/common/icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Address } from "@/components/common/address";
@@ -66,7 +66,7 @@ export function Onboarding() {
           <div className="h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${((step + 1) / 3) * 100}%` }} />
         </div>
       </div>
-      <div className="rounded-[22px] border border-border bg-surface p-6 shadow-sm md:p-8">
+      <div className="rounded-[20px] border border-border bg-surface p-6 shadow-sm md:p-8">
         <h1 className="text-h2">{titles[step]}</h1>
 
         {step === 0 ? (

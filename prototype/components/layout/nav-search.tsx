@@ -1,7 +1,7 @@
 "use client";
 import { Price } from "@/components/layout/currency";
 import { Command } from "cmdk";
-import { BarChart3, Clock, Coins, Flame, Search, ShieldCheck, User, X } from "lucide-react";
+import { BarChart3, Clock, Coins, Flame, Search, ShieldCheck, User, X } from "@/components/common/icons";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/common";
@@ -54,7 +54,7 @@ function StrategyRow({ s, q, rank }: { s: SearchItem; q: string; rank?: number }
         <div className="shrink-0 text-right">
           <Price value={s.price} className="block text-[14px] font-semibold text-text" />
           <div className="flex items-center justify-end gap-1.5">
-            <span className="text-[11px] text-tertiary">{t("search.perSeat")}</span>
+            <span className="text-[12px] text-tertiary">{t("search.perSeat")}</span>
             <span className={cn("tnum text-[12px] font-semibold", (s.change ?? 0) >= 0 ? "text-up" : "text-down")}>
               {fmtPct(s.change ?? 0, { sign: true })}
             </span>
@@ -337,7 +337,7 @@ export function NavSearch({ variant }: { variant: "field" | "icon" }) {
             >
               {instruments.map((s) => (
                 <Command.Item key={s.href} value={`${s.label} instrument`} onSelect={() => pick(s)} className={itemCls}>
-                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-bg-muted text-[10px] font-bold text-secondary">
+                  <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-bg-muted text-[12px] font-bold text-secondary">
                     {s.label.slice(0, 3)}
                   </span>
                   <span className="flex-1 text-[14px] font-semibold text-text">{highlight(s.label, q)}</span>
@@ -353,14 +353,14 @@ export function NavSearch({ variant }: { variant: "field" | "icon" }) {
 
       <div className="hidden items-center justify-between border-t border-border px-4 py-2 text-[12px] text-tertiary md:flex">
         <span className="flex items-center gap-1.5">
-          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[11px]">/</kbd>
-          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[11px]">⌘K</kbd>
+          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[12px]">/</kbd>
+          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[12px]">⌘K</kbd>
           {t("search.hint")}
         </span>
         <span className="flex items-center gap-1.5">
-          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[11px]">↑↓</kbd>
-          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[11px]">↵</kbd>
-          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[11px]">esc</kbd>
+          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[12px]">↑↓</kbd>
+          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[12px]">↵</kbd>
+          <kbd className="rounded-sm border border-border-strong bg-bg-subtle px-1.5 font-sans text-[12px]">esc</kbd>
         </span>
       </div>
     </div>
@@ -372,14 +372,14 @@ export function NavSearch({ variant }: { variant: "field" | "icon" }) {
         {variant === "field" ? (
           <div
             className={cn(
-              "nav-search-field flex h-10 w-full items-center gap-2 rounded-lg border px-3 transition-[border-color,background-color,box-shadow] duration-150",
-              open ? "border-primary/50 shadow-[0_0_0_3px_var(--focus-ring)]" : "border-transparent",
+              "nav-search-field flex h-[42px] w-full items-center gap-2 rounded-full border pl-[14px] pr-2 text-[14px] transition-[border-color,background-color,box-shadow] duration-150",
+              open ? "border-primary/50 shadow-[0_0_0_3px_var(--focus-ring)]" : "border-border",
             )}
           >
             <Search className="size-4 shrink-0 text-tertiary dark:text-white/70" strokeWidth={1.75} />
             {input}
             {!open ? (
-              <kbd className="hidden rounded-sm border border-border-strong bg-surface px-1.5 font-sans text-[11px] text-tertiary sm:block dark:border-white/25 dark:bg-white/10 dark:text-white/80">
+              <kbd className="hidden rounded-[6px] border border-border-strong px-1.5 py-0.5 font-mono text-[12px] text-tertiary sm:block">
                 /
               </kbd>
             ) : q ? (

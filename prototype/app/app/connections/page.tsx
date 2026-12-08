@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "@/components/common/icons";
 import { Connections } from "@/components/app/connections";
 import { PageHeader } from "@/components/layout/page-header";
 import { getAccounts } from "@/lib/mock-api";

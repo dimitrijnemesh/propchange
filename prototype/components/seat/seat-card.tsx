@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw } from "@/components/common/icons";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { Avatar, Delta, Money } from "@/components/common";
 import { ContractStatusBadge } from "@/components/contract/risk-contract";
@@ -18,7 +18,7 @@ export function SeatCard({ seat, strategy: s, account }: { seat: Seat; strategy:
   const refunded = seat.status === "refunded";
   const epoch = s.epochs.find((e) => e.start === seat.epochStart);
   return (
-    <article className={cn("rounded-[22px] border border-border bg-surface", refunded && "bg-bg-subtle")}>
+    <article className={cn("rounded-[20px] border border-border bg-surface", refunded && "bg-bg-subtle")}>
       <header className="flex flex-wrap items-start gap-3 border-b border-border p-4">
         <Avatar name={s.traderHandle} size={36} />
         <div className="min-w-0 flex-1">

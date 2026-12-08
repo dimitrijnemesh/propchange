@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Eye, Lock, Scale } from "lucide-react";
+import { ArrowRight, Eye, Lock, Scale } from "@/components/common/icons";
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { fmtMoney, fmtPct } from "@/lib/format";
@@ -34,13 +34,13 @@ export default async function AboutPage() {
         {numbers.map((n) => (
           <div key={n.label} className="bg-surface p-5">
             <dt className="text-[13px] text-tertiary">{n.label}</dt>
-            <dd className="tnum mt-1 text-[28px] font-bold leading-9">{n.value}</dd>
+            <dd className="tnum mt-1 text-[28px] font-display font-medium leading-9 tracking-[-0.02em]">{n.value}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {principles.map((p) => (
-          <section key={p.title} className="rounded-[22px] border border-border bg-surface p-5 shadow-sm">
+          <section key={p.title} className="rounded-[20px] border border-border bg-surface p-5 shadow-sm">
             <p.icon className="size-6 text-primary-text" strokeWidth={1.75} />
             <h2 className="mt-3 text-[17px] font-semibold">{p.title}</h2>
             <p className="mt-1.5 text-[14px] text-secondary">{p.body}</p>

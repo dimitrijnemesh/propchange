@@ -1,6 +1,6 @@
 "use client";
 import * as T from "@radix-ui/react-tooltip";
-import { Info } from "lucide-react";
+import { Info } from "@/components/common/icons";
 import { cn } from "@/lib/utils";
 
 export const TooltipProvider = T.Provider;
@@ -39,12 +39,12 @@ export function Tooltip({
           side={side}
           sideOffset={6}
           className={cn(
-            "anim-fade z-50 max-w-[280px] rounded-md bg-[#131417] px-3 py-2 text-xs leading-[18px] text-[#EAECEF] shadow-md dark:border dark:border-border dark:bg-bg-muted",
+            "anim-fade z-50 max-w-[280px] rounded-md bg-[#161C47] px-3 py-2 text-xs leading-[18px] text-[#EAEDFF] shadow-md dark:border dark:border-border dark:bg-bg-muted",
             className,
           )}
         >
           {content}
-          <T.Arrow className="fill-[#131417] dark:fill-[var(--bg-muted)]" />
+          <T.Arrow className="fill-[#161C47] dark:fill-[var(--bg-muted)]" />
         </T.Content>
       </T.Portal>
     </T.Root>

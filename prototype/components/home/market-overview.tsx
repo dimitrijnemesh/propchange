@@ -1,5 +1,5 @@
 import { Price } from "@/components/layout/currency";
-import { ChevronRight, Flame, Sparkles, TrendingUp, BarChart3 } from "lucide-react";
+import { ChevronRight, Flame, Sparkles, TrendingUp, BarChart3 } from "@/components/common/icons";
 import Link from "next/link";
 import { Avatar } from "@/components/common";
 import { fmtNumber, fmtPct } from "@/lib/format";
@@ -39,7 +39,7 @@ export function MarketOverview({ boards, more, traded }: { boards: OverviewBoard
                     href={`/strategies/${r.slug}`}
                     className="-mx-2 flex h-11 items-center gap-2.5 rounded-md px-2 transition-colors hover:bg-bg-subtle"
                   >
-                    <span className="tnum w-3 shrink-0 font-mono text-[11px] text-tertiary">{i + 1}</span>
+                    <span className="tnum w-3 shrink-0 font-mono text-[12px] text-tertiary">{i + 1}</span>
                     <Avatar name={r.traderHandle} size={22} />
                     <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{r.name}</span>
                     <Price value={r.price} className="shrink-0 text-right font-mono text-[13px]" />

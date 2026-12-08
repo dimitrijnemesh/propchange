@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Mail, Smartphone } from "lucide-react";
+import { Loader2, Mail, Smartphone } from "@/components/common/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

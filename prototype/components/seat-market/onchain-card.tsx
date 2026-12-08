@@ -1,5 +1,5 @@
 "use client";
-import { Coins, FileCheck2, Landmark, ShieldCheck, Signature, Wallet } from "lucide-react";
+import { Coins, FileCheck2, Landmark, ShieldCheck, Signature, Wallet } from "@/components/common/icons";
 import { Address } from "@/components/common/address";
 import { SeatIcon } from "@/components/common/seat-icon";
 import { SolanaMark } from "@/components/common/solana-mark";
@@ -8,7 +8,7 @@ import { SEAT_PROGRAM_ID, SETTLEMENT_SIGNER, type SeatToken } from "@/lib/seat-c
 /** On-chain accounts for a Seat token: mint, escrow, program, payout, settlement signer, contract hash. */
 export function OnchainCard({ token }: { token: SeatToken }) {
   return (
-    <section className="rounded-[22px] border border-border bg-surface p-4 shadow-sm">
+    <section className="rounded-[20px] border border-border bg-surface p-4 shadow-sm">
       <h2 className="flex items-center gap-2 text-[14px] font-semibold">
         <SolanaMark className="size-4" tone="gradient" /> On-chain · Solana
       </h2>

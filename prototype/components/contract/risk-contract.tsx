@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle2, ListChecks, ShieldAlert, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ListChecks, ShieldAlert, ShieldCheck } from "@/components/common/icons";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ export function RuleRow({ rule, compact }: { rule: RiskRule; compact?: boolean }
         <span className="truncate font-medium">{rule.label}</span>
         {rule.tightened ? (
           <Tooltip content="The trader tightened this rule below the generated limit.">
-            <Badge variant="primary" className="h-[18px] px-1.5 text-[11px]">
+            <Badge variant="primary" className="h-[18px] px-1.5 text-[12px]">
               Tightened
             </Badge>
           </Tooltip>
@@ -92,7 +92,7 @@ export function RiskContractCard({
 }) {
   const rules = rulesLimit ? contract.rules.slice(0, rulesLimit) : contract.rules;
   return (
-    <section className={cn("rounded-[22px] border border-border bg-surface", className)}>
+    <section className={cn("rounded-[20px] border border-border bg-surface", className)}>
       <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
         <h3 className="flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold">
           <ListChecks className="size-4 text-primary-text" strokeWidth={1.75} />

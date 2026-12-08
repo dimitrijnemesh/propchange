@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChevronRight, LifeBuoy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LifeBuoy } from "@/components/common/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -16,127 +16,97 @@ export function Eyebrow({ children, live }: { children: React.ReactNode; live?: 
 }
 
 /** Product facts, not traction numbers (we don't invent stats). */
-const FACTS = [
-  { img: "/brand/hero/shield.png", big: "100%", label: "Seat fee back if rules break" },
-  { img: "/brand/seat-3d.png", big: "1 Seat = 1 token", label: "Settled in USDC on Solana" },
-  { img: "/brand/hero/card.png", big: "0", label: "Withdrawal access to your funds" },
+export const FACTS = [
+  { big: "30 days", label: "one Epoch" },
+  { big: "75 / 25", label: "trader / PropChange if kept" },
+  { big: "Fee back", label: "if the rules are broken" },
+  { big: "Token-2022", label: "every Seat is a token on Solana" },
 ];
 
-/** Three headline facts in one glowing panel, each with a 3D icon. */
+/** v2: four plain facts in one bordered row — no filled panel (accent is for the main button only). */
 export function FactsStrip() {
   return (
-    <section aria-label="PropChange in numbers" className="container-market pb-12 pt-2 md:pb-16">
-      {/* same blue as the "Ready to take a Seat?" banner */}
-      <div data-reveal className="cta-banner relative mx-auto max-w-[1140px] overflow-hidden rounded-[28px] text-white shadow-[0_30px_70px_-24px_rgba(59,99,255,0.6)]">
-        <div aria-hidden className="cta-grid absolute inset-0" />
-        <ul className="relative grid md:grid-cols-3">
-          {FACTS.map((f, i) => (
-            <li key={f.big} data-reveal={String(i + 1)} className={cn("lift relative flex items-center gap-4 px-7 py-7 md:flex-col md:gap-3 md:py-10 md:text-center", i > 0 && "border-t border-white/20 md:border-l md:border-t-0")}>
-              <div className="relative size-14 shrink-0 md:size-20">
-                <Image src={f.img} alt="" fill sizes="80px" className="hero-item object-contain drop-shadow-[0_14px_20px_rgba(10,20,90,0.45)]" style={{ animationDelay: `${-i * 1.6}s` }} />
-              </div>
-              <div>
-                <div className="text-balance text-[28px] font-medium leading-[1.1] tracking-[-0.03em] md:text-[34px] lg:text-[40px]">{f.big}</div>
-                <div className="mt-2.5 text-[14px] text-white/75">{f.label}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section aria-label="PropChange in short" className="container-market pb-12 pt-2 md:pb-16 lg:hidden">
+      <ul data-reveal className="mx-auto grid max-w-[1140px] grid-cols-2 border-y border-border md:grid-cols-4">
+        {FACTS.map((f, i) => (
+          <li key={f.big} className={cn("px-2 py-6 md:px-6 md:py-8", i % 2 === 1 && "border-l border-border", i >= 2 && "border-t border-border md:border-t-0", i === 2 && "md:border-l")}>
+            <div className="font-display text-[30px] font-medium leading-none md:text-[40px]">{f.big}</div>
+            <div className="mt-2 text-[13px] text-secondary">{f.label}</div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-const STEPS = [
-  { img: "/brand/hero/chart.png", title: "Pick a verified trader", accent: "verified", tag: "Real history, rules from it" },
-  { img: "/brand/hero/coin.png", title: "Take a limited Seat", accent: "Seat", tag: "Pay in USDC, held in escrow" },
-  { img: "/brand/hero/shield.png", title: "Rules broken? Fee back", accent: "Fee back", tag: "Refund is automatic" },
+const STEPS_V2 = [
+  { n: "01 · Pick", title: "Choose a verified strategy", body: "Real history, and a Seat Contract built from it: drawdown, daily loss, leverage.", cls: "bg-[#9FB0F2] text-[#161C47]", sub: "text-[#161C47]/70", art: <img src="/brand/v2/chart-periwinkle.png" alt="" className="absolute bottom-4 right-4 w-[150px]" /> },
+  { n: "02 · Take a Seat", title: "Pay the Seat fee in USDC", body: "Seats are limited. The fee waits in escrow for the 30-day Epoch.", cls: "border border-border bg-surface text-text", sub: "text-secondary", art: <img src="/brand/v2/seat-3d-periwinkle.png" alt="" className="absolute -bottom-6 left-5 w-[230px] drop-shadow-[0_24px_30px_rgba(30,45,170,0.45)]" /> },
+  { n: "03 · Copy", title: "Trades copy into your account", body: "Trade-only keys. Keys with withdrawal rights are rejected.", cls: "bg-[#E4E9FB] text-[#161C47]", sub: "text-[#161C47]/70", art: (
+      <>
+        <img src="/brand/v2/binance.svg" alt="Binance" className="absolute bottom-[120px] left-6 h-[52px] -rotate-[7deg]" />
+        <img src="/brand/v2/bybit.svg" alt="Bybit" className="absolute bottom-[68px] left-[104px] h-[52px] rotate-[6deg]" />
+        <img src="/brand/v2/mt5.svg" alt="MT5" className="absolute bottom-[18px] left-12 h-[52px] -rotate-[3deg]" />
+      </>
+    ) },
+  { n: "04 · Settle", title: "Kept → trader paid. Broken → fee back.", body: "75% to the trader, 25% to PropChange — or a full refund to you.", cls: "border border-border bg-[linear-gradient(160deg,#1b2470,#0f1020)] text-white", sub: "text-white/70", art: (
+      <>
+        <img src="/brand/v2/kept.svg" alt="Rules kept" className="absolute bottom-[90px] left-6 h-[52px] -rotate-[6deg]" />
+        <img src="/brand/v2/refund.svg" alt="Fee back" className="absolute bottom-[30px] left-[64px] h-[52px] rotate-[5deg]" />
+      </>
+    ) },
 ];
 
-function Accent({ text, accent }: { text: string; accent: string }) {
-  const i = text.indexOf(accent);
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <span className="text-primary-text">{accent}</span>
-      {text.slice(i + accent.length)}
-    </>
-  );
-}
-
-/** Three steps: 3D objects breaking out of each card, ghost step numbers, a dashed path between cards. */
+/** v2 "How a Seat works": four colour-coded step cards (radius 28), left-aligned title. */
 export function HowItWorksCards() {
   return (
-    <section aria-label="How it works" className="relative isolate overflow-hidden py-16 md:py-24">
+    <section aria-label="How it works" className="py-16 md:py-24">
       <div className="container-market">
-        <Eyebrow>3 steps</Eyebrow>
-        <h2 data-reveal className="mt-4 text-center text-[36px] leading-[1.02] font-semibold tracking-[-0.03em] md:text-[56px]">How a Seat works</h2>
-        <div className="relative mx-auto mt-16 grid max-w-[1140px] gap-x-5 gap-y-14 md:mt-24 md:grid-cols-3 md:gap-y-20">
-          {/* dashed path behind the cards (desktop) */}
-          <div aria-hidden className="absolute left-[16%] right-[16%] top-1/2 hidden border-t-2 border-dashed border-primary/30 md:block" />
-          {STEPS.map((s, i) => (
-            <div
-              key={s.title}
-              data-reveal={String(i + 1)}
-              className="lift glow-border relative flex flex-col items-center overflow-visible rounded-[24px] bg-gradient-to-b from-surface to-bg px-6 pb-7 pt-16 text-center md:pb-9 md:pt-24"
-            >
-              <div className="absolute left-1/2 top-0 size-24 -translate-x-1/2 -translate-y-1/2 md:size-36">
-                <div className="hero-glow absolute inset-[-20%] rounded-full" />
-                <Image src={s.img} alt="" fill sizes="144px" className="hero-item seat-shadow object-contain" style={{ animationDelay: `${-i * 1.7}s` }} />
+        <div className="mx-auto max-w-[1140px]">
+          <p data-reveal className="font-mono text-[12px] uppercase tracking-[0.08em] text-primary-text dark:text-accent">How a Seat works</p>
+          <h2 data-reveal className="mt-3 font-display text-[36px] font-semibold leading-[1.05] md:text-[56px]">Pay only for discipline.</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS_V2.map((s, i) => (
+              <div key={s.n} data-reveal={String(i + 1)} className={cn("lift relative flex h-[400px] flex-col overflow-hidden rounded-[28px] p-7 lg:h-[440px]", s.cls)}>
+                <span className={cn("font-mono text-[12px] uppercase tracking-[0.08em]", s.sub)}>{s.n}</span>
+                <h3 className="mt-3 font-display text-[28px] font-semibold leading-[1.08] lg:text-[30px]">{s.title}</h3>
+                <p className={cn("mt-3 text-[15px] leading-[1.45]", s.sub)}>{s.body}</p>
+                {s.art}
               </div>
-              <span className="tnum mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-tertiary">Step {i + 1}</span>
-              <h3 className="text-[20px] font-bold tracking-[-0.025em] md:text-[24px]">
-                <Accent text={s.title} accent={s.accent} />
-              </h3>
-              <span className="mt-3 rounded-full bg-primary-soft px-3 py-1 text-[13px] font-medium text-primary-text">{s.tag}</span>
-              {i < STEPS.length - 1 ? (
-                <span aria-hidden className="absolute -right-[18px] top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-primary-text md:flex">
-                  <ChevronRight className="size-4" />
-                </span>
-              ) : null}
-            </div>
-          ))}
-        </div>
-        <div data-reveal className="mt-12 flex justify-center">
-          <Link href="/how-it-works" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-8 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-hover">
-            See how it works <ArrowRight className="size-4" />
-          </Link>
+            ))}
+          </div>
+          <div data-reveal className="mt-8">
+            <Link href="/how-it-works" className="inline-flex h-11 items-center gap-2 rounded-full border border-border-strong px-6 text-[15px] font-semibold transition-colors hover:bg-bg-muted">
+              See how it works <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/** Big blue call-to-action banner with the 3D seat. */
+/** v2 pastel call-to-action banner with the 3D seat. */
 export function CtaBanner({ loggedIn }: { loggedIn: boolean }) {
   return (
     <section aria-label="Get started" className="container-market py-10 md:py-16">
-      <div data-reveal className="cta-banner relative mx-auto max-w-[1140px] overflow-hidden rounded-[32px] px-7 py-10 text-white shadow-[0_30px_70px_-24px_rgba(59,99,255,0.6)] md:px-14 md:py-14">
-        <div aria-hidden className="cta-grid absolute inset-0" />
+      {/* v2: the one pastel promo panel on the page — ink text on periwinkle in both themes */}
+      <div data-reveal className="relative mx-auto max-w-[1140px] overflow-hidden rounded-[28px] bg-[#9FB0F2] bg-[url(/brand/v2/cta-panel.svg)] bg-cover bg-center px-7 py-10 text-[#161C47] md:px-14 md:py-14">
         <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
           <div>
-            <h2 className="text-[36px] leading-[1.02] font-semibold tracking-[-0.03em] md:text-[56px]">
-              Ready to take
-              <br />a Seat?
-            </h2>
-            <p className="mt-4 max-w-[420px] text-[16px] text-white/80">Pick a trader with real rules. If the rules break, your fee comes back.</p>
+            <h2 className="font-display text-[44px] font-semibold leading-[0.98] md:text-[64px]">take your seat.</h2>
+            <p className="mt-4 max-w-[420px] text-[16px] text-[#161C47]/75">Join the waitlist — Seats open in waves.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={loggedIn ? "/strategies" : "/signup"}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#2848e6] transition-colors hover:bg-blue-50"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#161C47] px-7 text-[15px] font-semibold text-white transition-colors hover:bg-[#242c63]"
               >
-                {loggedIn ? "Explore strategies" : "Create account"} <ArrowRight className="size-4" />
-              </Link>
-              <Link href="/seats" className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
-                Open Seat market
+                {loggedIn ? "Explore strategies" : "Take a Seat"} <ArrowRight className="size-4" />
               </Link>
             </div>
           </div>
           <div aria-hidden className="relative mx-auto hidden aspect-square w-[300px] md:block">
-            <Image src="/brand/seat-3d.png" alt="" fill sizes="300px" className="hero-seat object-contain drop-shadow-[0_30px_40px_rgba(10,20,90,0.45)]" />
-            <Image src="/brand/hero/coin.png" alt="" width={120} height={120} className="hero-item absolute -left-6 top-[10%] h-auto w-[24%]" style={{ animationDuration: "5.2s" }} />
-            <Image src="/brand/hero/shield.png" alt="" width={120} height={120} className="hero-item absolute -right-4 top-[42%] h-auto w-[24%]" style={{ animationDelay: "-3s", animationDuration: "6.4s" }} />
+            <Image src="/brand/v2/seat-3d-periwinkle.png" alt="" fill sizes="300px" className="hero-seat object-contain drop-shadow-[0_30px_40px_rgba(10,20,90,0.45)]" />
           </div>
         </div>
       </div>
@@ -170,9 +140,9 @@ export function FaqSection({ title, viewAll, children }: { title: string; viewAl
 }
 
 const WHY_SOLANA = [
-  { k: "01", title: "Escrow you can check", body: "Seat fees sit in a program-owned USDC account, not with PropChange. Anyone can see the balance on-chain." },
+  { k: "01", title: "Escrow you can check", body: "Seat fees sit in a dedicated USDC escrow account on Solana. Anyone can check the balance and every transfer in Explorer." },
   { k: "02", title: "A Seat you own", body: "Each Seat is one token in your wallet. Keep it for the Epoch or resell it to the next follower." },
-  { k: "03", title: "Refunds without asking", body: "When a contract breaks, the program pays Seat holders back. No support ticket, no waiting." },
+  { k: "03", title: "Refunds without asking", body: "When a contract breaks, escrow pays the Seat fee back in one transaction. No support ticket, no waiting." },
   { k: "04", title: "Fast and cheap", body: "Buying, reselling or refunding a Seat costs a fraction of a cent and settles in seconds." },
 ];
 
@@ -212,7 +182,7 @@ export function WhySolana() {
 const INVESTOR_POINTS = [
   { k: "Market", v: "$2.6B", sub: "spent on copy trading every year (Binance, Bybit, eToro)" },
   { k: "Model", v: "25% · 2%", sub: "of every kept Seat fee · of every Seat resale" },
-  { k: "Stage", v: "Live MVP", sub: "web app live, Seat program on Solana devnet" },
+  { k: "Stage", v: "Live MVP", sub: "web app live, Seat token + USDC escrow on Solana devnet" },
   { k: "Edge", v: "Refund", sub: "the only copy trading where breaking the rules costs the trader" },
 ];
 

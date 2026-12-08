@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, LifeBuoy, Users } from "lucide-react";
+import { BookOpen, LifeBuoy, Users } from "@/components/common/icons";
 import { PageHeader } from "@/components/layout/page-header";
 import { FaqBrowser } from "@/components/marketing/faq-browser";
 import { faq } from "@/mock/faq";
@@ -25,7 +25,7 @@ export default function FaqPage() {
       />
       <FaqBrowser data={faq} />
 
-      <section className="mt-12 rounded-[22px] border border-border bg-surface p-5 shadow-sm md:p-6">
+      <section className="mt-12 rounded-[20px] border border-border bg-surface p-5 shadow-sm md:p-6">
         <h2 className="text-[18px] font-semibold">Still have questions?</h2>
         <p className="mt-1 text-[14px] text-secondary">Our team and community usually answer within minutes.</p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">

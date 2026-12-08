@@ -1,4 +1,3 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { fmtMoney, fmtPct } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { InfoTip } from "@/components/ui/tooltip";
@@ -21,14 +20,14 @@ export function Money({
     return (
       <span className={cn("tnum whitespace-nowrap", className)}>
         {num}
-        <span className="ml-[0.25em] text-[0.62em] font-semibold text-secondary">USDC</span>
+        <span className="ml-[0.3em] font-sans text-[max(12px,0.5em)] font-normal tracking-normal text-secondary">USDC</span>
       </span>
     );
   }
   return <span className={cn("tnum", className)}>{fmtMoney(value, { currency, compact, digits })}</span>;
 }
 
-/** Signed percent with up/down colors; never relies on color alone. */
+/** Signed percent with up/down colors and ▲▼; never relies on color alone. */
 export function Delta({
   value,
   digits = 1,
@@ -53,8 +52,8 @@ export function Delta({
         className,
       )}
     >
-      {arrow && up ? <ArrowUpRight className="size-3.5" /> : null}
-      {arrow && down ? <ArrowDownRight className="size-3.5" /> : null}
+      {/* v2: every change carries ▲ / ▼ as well as colour (glyphs are built into PC Sans) */}
+      {up || down ? <span aria-hidden className={cn("mr-0.5", arrow ? "text-[0.9em]" : "text-[0.72em]")}>{up ? "▲" : "▼"}</span> : null}
       {fmtPct(value, { sign: true, digits })}
     </span>
   );
@@ -64,24 +63,31 @@ export function Pct({ value, digits = 1, className }: { value: number; digits?: 
   return <span className={cn("tnum", className)}>{fmtPct(value, { digits })}</span>;
 }
 
-export function Avatar({ name, size = 32, className }: { name: string; size?: number; className?: string }) {
-  const initials = name
+/** v2 gradient avatars (mock): the colour is picked from the name, so a trader keeps one colour everywhere. */
+const AVATAR_GRADIENTS = [
+  "linear-gradient(135deg,#3ddc97,#1a8f9e)",
+  "linear-gradient(135deg,#ffb36b,#ff5f8a)",
+  "linear-gradient(135deg,#c79bff,#6b4bf0)",
+  "linear-gradient(135deg,#9FB0F2,#5B7CFF)",
+];
+export const avatarGradient = (name: string) => AVATAR_GRADIENTS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_GRADIENTS.length];
+export const avatarInitials = (name: string) =>
+  name
     .replace(/[^a-zA-Z ]/g, " ")
     .split(" ")
     .filter(Boolean)
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join("");
+
+export function Avatar({ name, size = 32, className }: { name: string; size?: number; className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-primary-soft font-semibold text-primary-soft-text",
-        className,
-      )}
-      style={{ width: size, height: size, fontSize: Math.max(11, size * 0.38) }}
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-[#0b0d22]", className)}
+      style={{ width: size, height: size, fontSize: Math.max(12, size * 0.32), background: avatarGradient(name) }}
     >
-      {initials}
+      {avatarInitials(name)}
     </span>
   );
 }
@@ -130,7 +136,7 @@ export function MetricTile({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={cn("min-w-0 rounded-[22px] border border-border bg-surface p-4 md:p-5", className)}>
+    <div className={cn("min-w-0 rounded-[20px] border border-border bg-surface p-4 md:p-5", className)}>
       <div className="flex items-center gap-1.5 text-caption text-secondary">
         {label}
         {info ? <InfoTip content={info} label={`About ${label}`} /> : null}

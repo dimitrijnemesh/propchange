@@ -1,5 +1,5 @@
 "use client";
-import { BookOpen, ChevronDown, CircleHelp, Hourglass, LayoutList, Receipt, Sprout, TrendingDown, Trophy, Workflow } from "lucide-react";
+import { BookOpen, CircleHelp, Hourglass, LayoutList, Receipt, Sprout, TrendingDown, Trophy, Workflow, Users } from "@/components/common/icons";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SeatIcon } from "@/components/common/seat-icon";
@@ -29,7 +29,15 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    label: "More",
+    label: "Traders",
+    href: "/traders",
+    items: [
+      { href: "/traders", title: "All traders", desc: "Verified traders ranked by Epochs kept", icon: Users },
+      { href: "/strategies?sort=compliance&view=leaderboard", title: "Leaderboard", desc: "Who keeps their rules, epoch after epoch", icon: Trophy },
+    ],
+  },
+  {
+    label: "Learn",
     items: [
       { href: "/how-it-works", title: "How it works", desc: "Seats, contracts, escrow and refunds in 2 minutes", icon: Workflow },
       { href: "/fees", title: "Fees", desc: "What you pay and how the fee is split", icon: Receipt },
@@ -56,17 +64,14 @@ export function NavMenu({ group, active }: { group: NavGroup; active?: boolean }
     timer.current = setTimeout(() => setOpen(false), delay);
   };
   const triggerCls =
-    "group relative flex h-16 items-center gap-1 whitespace-nowrap px-1 text-[15px] font-semibold text-text outline-none transition-colors dark:text-white";
+    // v2 header: items are pills inside one segmented capsule; the active one gets a filled background
+    cn(
+      "group relative flex items-center whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-normal outline-none transition-colors",
+      active ? "bg-[rgba(234,237,255,0.09)] text-text" : "text-secondary hover:text-text",
+    );
   const label = (
     <>
       {group.label}
-      <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} strokeWidth={2} />
-      <span
-        className={cn(
-          "absolute inset-x-1 bottom-0 h-[3px] rounded-t-full bg-primary transition-opacity dark:bg-white",
-          active ? "opacity-100" : open ? "opacity-60" : "opacity-0",
-        )}
-      />
     </>
   );
   return (
@@ -88,8 +93,8 @@ export function NavMenu({ group, active }: { group: NavGroup; active?: boolean }
         </button>
       )}
       {open ? (
-        <div className="absolute left-0 top-full z-50 pt-1">
-          <div className="nav-pop w-[380px] rounded-[22px] border border-border bg-surface p-2 shadow-lg">
+        <div className="absolute left-0 top-full z-50 pt-3">
+          <div className="nav-pop w-[380px] rounded-[20px] border border-border bg-surface p-2 shadow-lg">
             {group.items.map((it, i) => (
               <Link
                 key={it.href + it.title}

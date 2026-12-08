@@ -1,5 +1,5 @@
 "use client";
-import { Laptop, Moon, Sun } from "lucide-react";
+import { Laptop, Moon, Sun } from "@/components/common/icons";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/layout/providers";
@@ -69,6 +69,18 @@ export function SettingsPanel() {
                 <span className="text-up">+2.41%</span> / <span className="text-down">−1.12%</span>
               </span>
               <Switch checked={app.redUp} onCheckedChange={app.setRedUp} label="Red up / green down" />
+            </div>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="font-semibold">Colour-blind mode</div>
+              <div className="text-caption text-secondary">Gains in blue, losses in grey — easier to tell apart with red–green colour blindness.</div>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-[13px]">
+                <span className="text-up">▲ +2.41%</span> / <span className="text-down">▼ −1.12%</span>
+              </span>
+              <Switch checked={app.cvd} onCheckedChange={app.setCvd} label="Colour-blind mode" />
             </div>
           </div>
           <div className="flex items-center justify-between gap-4">

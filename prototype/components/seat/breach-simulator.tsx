@@ -1,5 +1,5 @@
 "use client";
-import { Check, Loader2, OctagonAlert, RotateCcw, ShieldAlert, Zap } from "lucide-react";
+import { Check, Loader2, OctagonAlert, RotateCcw, ShieldAlert, Zap } from "@/components/common/icons";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -34,7 +34,7 @@ export function BreachSimulator({ name, refund, rule, onDone }: { name: string; 
     <>
       <Button
         size="sm"
-        variant="outline"
+        variant="ghost"
         onClick={() => {
           setStep(0);
           setOpen(true);

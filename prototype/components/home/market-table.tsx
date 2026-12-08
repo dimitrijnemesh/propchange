@@ -1,6 +1,6 @@
 "use client";
 import { Price } from "@/components/layout/currency";
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, Star } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, Star } from "@/components/common/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -203,7 +203,7 @@ export function MarketTable({ rows }: { rows: MarketRow[] }) {
                 </div>
                 <div className="shrink-0 text-right">
                   <div className="text-[14px] font-semibold"><Price value={r.price} /></div>
-                  <div className="text-[11px] text-tertiary">/ 30d</div>
+                  <div className="text-[12px] text-tertiary">/ 30d</div>
                 </div>
                 <span
                   className={cn(
