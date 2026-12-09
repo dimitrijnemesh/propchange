@@ -105,7 +105,7 @@ export function HomeHero({ initialLoggedIn }: { initialLoggedIn: boolean }) {
           <p className="relative mt-4 max-w-[440px] text-[17px] leading-[1.5] text-secondary md:mt-6 md:text-[18px] lg:mt-[26px] lg:max-w-[540px] lg:text-[21px] lg:leading-[1.45]">Copy verified traders in your own exchange account. Rules broken? Your Seat fee comes back.</p>
 
           <form
-            className="mt-6 flex max-w-[480px] flex-col gap-2 rounded-[28px] border border-border-strong bg-surface/60 p-1.5 backdrop-blur sm:flex-row sm:rounded-full md:mt-8 lg:mt-9 lg:h-[76px] lg:w-[620px] lg:max-w-none lg:items-center lg:bg-[rgba(234,237,255,0.07)] lg:p-2 lg:pl-[30px]"
+            className="mt-6 flex max-w-[480px] flex-col gap-2 rounded-[28px] border border-border-strong bg-surface/60 p-1.5 backdrop-blur transition-[border-color,box-shadow] focus-within:border-primary-text/60 focus-within:shadow-[0_0_0_3px_var(--focus-ring)] sm:flex-row sm:rounded-full md:mt-8 lg:mt-9 lg:h-[76px] lg:w-[620px] lg:max-w-none lg:items-center lg:bg-[rgba(234,237,255,0.07)] lg:p-2 lg:pl-[30px]"
             onSubmit={(e) => {
               e.preventDefault();
               router.push(loggedIn ? "/strategies" : `/signup${email ? `?email=${encodeURIComponent(email)}` : ""}`);
@@ -117,7 +117,7 @@ export function HomeHero({ initialLoggedIn }: { initialLoggedIn: boolean }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.com"
               aria-label="Email"
-              className="h-11 w-full min-w-0 shrink-0 rounded-full bg-transparent px-4 text-[15px] text-text outline-none placeholder:text-tertiary sm:w-auto sm:flex-1 lg:px-0 lg:text-[20px]"
+              className="h-11 w-full min-w-0 shrink-0 rounded-full bg-transparent px-4 text-[15px] text-text outline-none placeholder:text-tertiary focus-visible:shadow-none sm:w-auto sm:flex-1 lg:px-0 lg:text-[20px]"
             />
             <button type="submit" className={cn(buttonVariants({ size: "lg" }), "h-11 gap-2 rounded-full px-6 text-[15px] font-semibold lg:h-[60px] lg:px-7 lg:text-[17px]")}>
               <span aria-hidden className="font-sans">{"\uE000"}</span> Take a Seat

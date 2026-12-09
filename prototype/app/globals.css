@@ -1324,8 +1324,12 @@ html:not(.dark) .home-overlay { box-shadow: 0 -20px 40px -16px rgba(30, 50, 140,
 .nav-pop-item {
   animation: nav-pop-item 220ms ease-out both;
 }
+/* switching between header items: no second pop, just a quick cross-fade of the new list */
+@keyframes nav-swap { from { opacity: 0.4; } to { opacity: 1; } }
+.nav-swap { animation: nav-swap 120ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .nav-pop,
+  .nav-swap,
   .nav-pop-item { animation: none; }
 }
 

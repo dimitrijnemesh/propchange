@@ -32,6 +32,7 @@ import { useToast } from "@/components/ui/toast";
 import { fmtDate, fmtMoney, fmtNumber } from "@/lib/format";
 import { FEE_SPLIT, TERMS, occupancyFactor, seatPrice, termFactor } from "@/lib/pricing";
 import { cn, sleep } from "@/lib/utils";
+import { devnetSeatHref, isDevnetSeat } from "@/lib/devnet-public";
 import type { ExchangeAccount, Venue } from "@/types/domain";
 import { EscrowStatus } from "./escrow-status";
 
@@ -212,9 +213,15 @@ export function SeatPanel({ s, accounts }: { s: SeatStrategy; accounts: Exchange
               </Link>
             </>
           ) : (
-            <Button size="lg" className="w-full" onClick={gate.guard(() => setOpen(true))}>
-              <SeatIcon strokeWidth={1.75} /> Take a Seat
-            </Button>
+            isDevnetSeat(s.slug) ? (
+              <Link prefetch={false} href={devnetSeatHref()} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+                <SeatIcon strokeWidth={1.75} /> Take a Seat on devnet
+              </Link>
+            ) : (
+              <Button size="lg" className="w-full" onClick={gate.guard(() => setOpen(true))}>
+                <SeatIcon strokeWidth={1.75} /> Take a Seat
+              </Button>
+            )
           )}
         </div>
         <Link
@@ -259,7 +266,13 @@ export function SeatPanel({ s, accounts }: { s: SeatStrategy; accounts: Exchange
             Join waitlist
           </Button>
         ) : (
-          <Button onClick={gate.guard(() => setOpen(true))}>Take a Seat</Button>
+          isDevnetSeat(s.slug) ? (
+            <Link prefetch={false} href={devnetSeatHref()} className={buttonVariants()}>
+              Take a Seat on devnet
+            </Link>
+          ) : (
+            <Button onClick={gate.guard(() => setOpen(true))}>Take a Seat</Button>
+          )
         )}
       </div>
 
