@@ -25,6 +25,9 @@ import { ComplianceBadge, MarketBadges, RiskFlagChip, RiskScoreBadge, StateBadge
 import { SeatMeter } from "@/components/market/seat-meter";
 import { StrategyActions } from "@/components/market/strategy-actions";
 import { SeatPanel } from "@/components/seat/buy-seat";
+import { DevnetBadge } from "@/components/seat-market/devnet-badge";
+import { DevnetStrategyBanner } from "@/components/seat-market/devnet-strategy-banner";
+import { isDevnetSeat } from "@/lib/devnet-public";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { LinkTabs } from "@/components/ui/tabs";
@@ -91,6 +94,7 @@ export default async function StrategyPage({
           <>
             <StateBadge state={s.state} />
             <MarketBadges markets={s.markets} venue={s.venue} />
+            {isDevnetSeat(s.slug) ? <DevnetBadge /> : null}
           </>
         }
         description={
@@ -109,6 +113,8 @@ export default async function StrategyPage({
         }
         actions={<StrategyActions name={s.name} />}
       />
+
+      {isDevnetSeat(s.slug) ? <DevnetStrategyBanner /> : null}
 
       {s.state === "paused" && s.pausedReason ? (
         <div className="mb-5 flex gap-3 rounded-lg border border-warning/30 bg-warning-soft p-4 text-warning">

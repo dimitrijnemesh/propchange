@@ -6,6 +6,7 @@ import { ArrowUpRight, BadgeCheck, Check, Coins, Loader2, RotateCcw, Wallet as W
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { PhantomInstall } from "./phantom-install";
 
 type State = { enabled: boolean; seatsLeft?: number; usdc?: number; seats?: number; config?: { seat: { symbol: string; mint: string; supply: number; priceUsdc: number }; usdcMint: string; escrow: string } };
 type Busy = null | "connect" | "faucet" | "buy" | "refund" | "settle";
@@ -142,7 +143,7 @@ export function DevnetPanel() {
   ];
 
   return (
-    <section className="rounded-[20px] border border-border bg-surface p-5 md:p-6">
+    <section id="devnet" className="scroll-mt-24 rounded-[20px] border border-border bg-surface p-5 md:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-secondary">
           <span className="live-dot" /> Live on Solana devnet
@@ -151,7 +152,7 @@ export function DevnetPanel() {
           {cfg.seat.symbol} <ArrowUpRight className="size-3.5" />
         </a>
       </div>
-      <p className="mt-1 text-[13px] text-secondary">A real Seat token. Test money only — we pay the network fees.</p>
+      <p className="mt-1 text-[13px] text-secondary">A real Seat token. Test money only — we pay the network fees.{" "}<a href="#devnet-guide" className="font-semibold text-primary-text hover:underline dark:text-accent">How to test (2 min) ↑</a></p>
 
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <Stat label="Seats left" value={`${state.seatsLeft ?? "—"} / ${cfg.seat.supply}`} />
@@ -177,9 +178,7 @@ export function DevnetPanel() {
               Connect wallet
             </Action>
           ) : (
-            <a href="https://phantom.com/download" target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary text-[14px] font-semibold text-on-primary">
-              Install Phantom <ArrowUpRight className="size-4" />
-            </a>
+            <PhantomInstall className="w-full" />
           )
         ) : (
           <>

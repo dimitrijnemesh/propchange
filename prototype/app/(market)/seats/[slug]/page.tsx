@@ -7,6 +7,7 @@ import { SeatIcon } from "@/components/common/seat-icon";
 import { SolanaBadge } from "@/components/common/solana-mark";
 import { StateBadge } from "@/components/market/badges";
 import { SeatTrading } from "@/components/seat-market/seat-trading";
+import { DevnetGuide } from "@/components/seat-market/devnet-guide";
 import { fmtPct } from "@/lib/format";
 import { getSeatToken } from "@/lib/mock-api";
 import { cn } from "@/lib/utils";
@@ -92,6 +93,7 @@ export default async function SeatTokenPage({ params }: { params: Promise<{ slug
       </header>
 
       <div className="mt-4">
+        {t.slug === "alt-momentum-x" ? <DevnetGuide /> : null}
         <SeatTrading token={t} owned={owned} />
       </div>
     </div>

@@ -5,6 +5,9 @@ import { PERIODS, priceFrom, type Period, type StrategyWithSpark } from "@/lib/d
 import { fmtPct } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { WatchStar } from "./watch-star";
+import { SeatIcon } from "@/components/common/seat-icon";
+import { DevnetBadge } from "@/components/seat-market/devnet-badge";
+import { devnetSeatHref, isDevnetSeat } from "@/lib/devnet-public";
 
 export { avatarGradient, avatarInitials as initials } from "@/components/common";
 
@@ -32,8 +35,9 @@ export function StrategyCard({ s, className, muted, period }: { s: StrategyWithS
               {s.name}
             </Link>
           </h3>
-          <p className="truncate text-[13px] text-secondary">
+          <p className="flex items-center gap-2 truncate text-[13px] text-secondary">
             {s.traderHandle} · {s.venue}
+            {isDevnetSeat(s.slug) ? <DevnetBadge /> : null}
           </p>
         </div>
         <WatchStar id={s.id} name={s.name} size={20} className="relative z-10 size-8 shrink-0" />
@@ -70,7 +74,7 @@ export function StrategyCard({ s, className, muted, period }: { s: StrategyWithS
       <div className="relative z-10 mt-auto flex gap-2">
         <Link
           prefetch={false}
-          href={paused || full ? `/strategies/${s.slug}` : `/seats/${s.slug}`}
+          href={isDevnetSeat(s.slug) ? devnetSeatHref() : paused || full ? `/strategies/${s.slug}` : `/seats/${s.slug}`}
           aria-label={full ? `Join the waitlist for ${s.name}` : `Take a Seat in ${s.name}`}
           className={cn(
             "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-semibold transition-colors",
@@ -83,7 +87,7 @@ export function StrategyCard({ s, className, muted, period }: { s: StrategyWithS
         >
           {paused ? "Paused" : full ? "Join waitlist" : (
             <>
-              <span aria-hidden className="font-sans">{""}</span> Take a Seat
+              <SeatIcon className="size-[18px]" strokeWidth={1.75} aria-hidden /> Take a Seat
             </>
           )}
         </Link>

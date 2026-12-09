@@ -22,7 +22,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu, GuestMenu } from "./account-menu";
 import { DuoWallet } from "@/components/common/duo-icons";
 import { SiteMenu } from "./site-menu";
-import { NAV_GROUPS, NavMenu } from "./nav-menu";
+import { NavMenuBar } from "./nav-menu";
 import { useT } from "./i18n-provider";
 import { LanguageSwitcher } from "./language-switcher";
 import { CurrencySwitcher } from "./currency";
@@ -55,11 +55,7 @@ function NavLinks({ onNavigate, vertical }: { onNavigate?: () => void; vertical?
   if (!vertical) {
     return (
       <>
-        {NAV_GROUPS.map((g) => (
-          <span key={g.label} className="contents">
-            <NavMenu group={g} active={g.items.some((it) => isActive(it.href))} />
-          </span>
-        ))}
+        <NavMenuBar isActive={isActive} />
       </>
     );
   }

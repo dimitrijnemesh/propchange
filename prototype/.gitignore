@@ -7,3 +7,6 @@ next-env.d.ts
 !.env.example
 .vercel
 .next-prod
+
+land-*.png
+.claude/
