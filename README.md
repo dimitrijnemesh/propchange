@@ -14,6 +14,7 @@
   <a href="https://explorer.solana.com/address/9ae4gCdmfLqPGYDgGU7p5jryV1zJyBWXPBwFB3TbPeUa?cluster=devnet"><img alt="Solana devnet" src="https://img.shields.io/badge/Solana-devnet%20live-3DDC97?style=flat-square&logo=solana&logoColor=white&labelColor=161C47" /></a>
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-EAEDFF?style=flat-square&logo=nextdotjs&logoColor=161C47&labelColor=161C47" />
   <img alt="Token-2022" src="https://img.shields.io/badge/SPL-Token--2022-9FB0F2?style=flat-square&labelColor=161C47" />
+  <a href="HACKATHON-LONGTAIL.md"><img alt="Long Tail — CoinGecko API hackathon" src="https://img.shields.io/badge/Long%20Tail-Trading%20%26%20Financial%20Markets-8BC34A?style=flat-square&labelColor=161C47" /></a>
   <a href="HACKATHON-PERPS.md"><img alt="Solana Perps & Prediction Markets Hackathon" src="https://img.shields.io/badge/Solana-Perps%20%26%20Prediction%20Markets%20Hackathon-E58FD0?style=flat-square&labelColor=161C47" /></a>
 </p>
 
@@ -42,7 +43,7 @@ A Seat sits between **perps** and **prediction markets**: it's a position on *"w
 | | |
 |---|---|
 | Live app | https://propchange.vercel.app |
-| Try it on Solana devnet | https://propchange.vercel.app/seats/alt-momentum-x |
+| Try it on Solana devnet | https://propchange.vercel.app/seats/alt-momentum-x#devnet-guide (4-step guide) |
 | Traders ranked by discipline | https://propchange.vercel.app/traders |
 | How it works | https://propchange.vercel.app/how-it-works |
 | Landing & waitlist | https://join-propchange.vercel.app |
@@ -163,6 +164,9 @@ comes from `DEVNET_ESCROW_SECRET`. `node scripts/devnet-e2e.mjs [url]` runs fauc
 
 ## Hackathons
 
+- **Long Tail — CoinGecko API hackathon on Solana (Dec 1–15, 2026), Trading & Financial Markets:**
+  [`HACKATHON-LONGTAIL.md`](HACKATHON-LONGTAIL.md) covers how Solana is used, how the CoinGecko API is used (honestly: not
+  integrated yet, planned), what was built from 1 Dec, and screens.
 - **Solana Perps & Prediction Markets Hackathon (Dec 1–8, 2026)** — what was built: [`HACKATHON-PERPS.md`](HACKATHON-PERPS.md)
   (on-chain 75/25 settlement, memos, escrow feed, full redesign v2, `/traders`).
 - **Dev3pack Global Hackathon (Nov 27–29, 2026)** — [`HACKATHON.md`](HACKATHON.md), tag
