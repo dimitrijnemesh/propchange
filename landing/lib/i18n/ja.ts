@@ -92,14 +92,27 @@ export const ja: Copy = {
   proto: {
     eyebrow: "今すぐ試す",
     title: "プロトタイプを触ってみる",
-    text: "動くプロトタイプを体験：Seat、分析、Seat Contract、Seat Market、トレーダーダッシュボード。デモデータで動作し、実際のお金は使いません。",
+    text: "実際に動くアプリを体験：ストラテジー、Seat Contract、Seat Market、トレーダーのダッシュボード。ストラテジーはデモデータで動作し、1 つの Seat はテスト資金で Solana devnet 上に稼働中です。",
     open: "プロトタイプを開く",
     give: "フィードバックを送る",
   },
   soon: {
-    eyebrow: "次のステップ",
-    title: "Solana 上の Seat Market",
-    text: "Seat は保有・転売・入札できるトークンになります。トレード人材の本当のマーケットです。ウェイトリストに参加して、いち早く体験してください。",
+    eyebrow: "Solana devnet で稼働中",
+    title: "Seat Market はすでに Solana で動いています",
+    text: "1 つの Seat は Solana devnet 上の本物のトークンです。テスト用 USDC で取得し、オンチェーンで精算できます。",
+    steps: [
+      ["Seat を取る", "1 回のトランザクションで、USDC はエスクローへ、Seat トークンはウォレットへ。"],
+      ["ルールを守った場合", "エスクローがトレーダーに 75%、プラットフォームに 25% を支払います。"],
+      ["ルールを破った場合", "Seat の代金は 100% あなたに返金されます。"],
+    ] as [string, string][],
+    cta: "devnet で試す",
+    note: "2 分 · テスト資金のみ · ネットワーク手数料は当社が負担",
+  },
+  live: {
+    buy: ["Seat 購入", "ALTCMOME-E9 · USDC をエスクローへ"] as [string, string],
+    refund: ["返金済み", "ルール違反 · 100% 返金"] as [string, string],
+    settle: ["ルール遵守 · 支払済み", "トレーダー 75% · プラットフォーム 25%"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "フィードバック",

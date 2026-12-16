@@ -92,14 +92,27 @@ export const fr: Copy = {
   proto: {
     eyebrow: "Essayez maintenant",
     title: "Parcourez le prototype",
-    text: "Découvrez le prototype fonctionnel : Seats, analyses, Seat Contracts, le Seat Market et le tableau de bord trader. Il fonctionne avec des données de démo — sans argent réel.",
+    text: "Explorez l'app fonctionnelle : stratégies, Seat Contracts, le Seat Market et le tableau de bord du trader. Les stratégies utilisent des données de démo ; un Seat est déjà en direct sur Solana devnet avec de l'argent de test.",
     open: "Ouvrir le prototype",
     give: "Donner mon avis",
   },
   soon: {
-    eyebrow: "Bientôt",
-    title: "Le Seat Market sur Solana",
-    text: "Les Seats deviendront des tokens que vous pourrez détenir, revendre et enchérir — un vrai marché du talent de trading. Rejoignez la liste pour être parmi les premiers.",
+    eyebrow: "En direct sur Solana devnet",
+    title: "Le Seat Market fonctionne déjà sur Solana",
+    text: "Un Seat est un vrai token sur Solana devnet. Prenez-le avec des USDC de test et réglez-le on-chain.",
+    steps: [
+      ["Prenez un Seat", "Une seule transaction : les USDC vont à l'escrow, le token du Seat dans votre wallet."],
+      ["Règles respectées", "L'escrow verse 75 % au trader et 25 % à la plateforme."],
+      ["Règles enfreintes", "100 % du prix du Seat vous est remboursé."],
+    ] as [string, string][],
+    cta: "Essayer sur devnet",
+    note: "2 minutes · argent de test uniquement · nous payons les frais réseau",
+  },
+  live: {
+    buy: ["Seat acheté", "ALTCMOME-E9 · USDC vers l'escrow"] as [string, string],
+    refund: ["Remboursement versé", "règles enfreintes · 100 % rendu"] as [string, string],
+    settle: ["Règles respectées", "75 % trader · 25 % plateforme"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "Avis",

@@ -92,14 +92,27 @@ export const ko: Copy = {
   proto: {
     eyebrow: "지금 체험하기",
     title: "프로토타입 둘러보기",
-    text: "작동하는 프로토타입을 체험하세요: Seat, 분석, Seat Contract, Seat Market, 트레이더 대시보드. 데모 데이터로 작동하며 실제 돈은 사용하지 않습니다.",
+    text: "실제로 작동하는 앱을 둘러보세요: 전략, Seat Contract, Seat Market, 트레이더 대시보드. 전략은 데모 데이터로 작동하며, Seat 하나는 테스트 자금으로 솔라나 devnet에서 이미 라이브입니다.",
     open: "프로토타입 열기",
     give: "피드백 남기기",
   },
   soon: {
-    eyebrow: "다음 단계",
-    title: "솔라나 위의 Seat Market",
-    text: "Seat은 보유하고, 재판매하고, 입찰할 수 있는 토큰이 됩니다. 트레이딩 인재를 위한 진짜 시장입니다. 대기자 명단에 등록하고 가장 먼저 만나보세요.",
+    eyebrow: "솔라나 devnet에서 라이브",
+    title: "Seat Market은 이미 솔라나에서 작동합니다",
+    text: "Seat 하나는 솔라나 devnet의 실제 토큰입니다. 테스트 USDC로 잡고 온체인에서 정산하세요.",
+    steps: [
+      ["Seat 잡기", "한 번의 트랜잭션: USDC는 에스크로로, Seat 토큰은 내 지갑으로."],
+      ["규칙 준수", "에스크로가 트레이더에게 75%, 플랫폼에 25%를 지급합니다."],
+      ["규칙 위반", "Seat 가격의 100%가 돌아옵니다."],
+    ] as [string, string][],
+    cta: "devnet에서 체험하기",
+    note: "2분 · 테스트 자금만 사용 · 네트워크 수수료는 저희가 부담",
+  },
+  live: {
+    buy: ["Seat 구매", "ALTCMOME-E9 · USDC 에스크로로"] as [string, string],
+    refund: ["환불 완료", "규칙 위반 · 100% 환불"] as [string, string],
+    settle: ["규칙 준수 · 지급 완료", "트레이더 75% · 플랫폼 25%"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "피드백",

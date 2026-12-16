@@ -92,14 +92,27 @@ export const es: Copy = {
   proto: {
     eyebrow: "Pruébalo ya",
     title: "Explora el prototipo",
-    text: "Recorre el prototipo funcional: Seats, analítica, Seat Contracts, el Seat Market y el panel del trader. Usa datos de demostración, sin dinero real.",
+    text: "Explora la app funcional: estrategias, Seat Contracts, el Seat Market y el panel del trader. Las estrategias usan datos de demo; un Seat ya está en vivo en Solana devnet con dinero de prueba.",
     open: "Abrir el prototipo",
     give: "Dar mi opinión",
   },
   soon: {
-    eyebrow: "Próximamente",
-    title: "El Seat Market en Solana",
-    text: "Los Seats se convertirán en tokens que puedes tener, revender y pujar: un mercado real de talento en trading. Únete a la lista para ser de los primeros.",
+    eyebrow: "En vivo en Solana devnet",
+    title: "El Seat Market ya funciona en Solana",
+    text: "Un Seat es un token real en Solana devnet. Tómalo con USDC de prueba y liquídalo on-chain.",
+    steps: [
+      ["Toma un Seat", "Una transacción: USDC al escrow y el token del Seat a tu wallet."],
+      ["Reglas cumplidas", "El escrow paga el 75% al trader y el 25% a la plataforma."],
+      ["Reglas rotas", "Te devolvemos el 100% del precio del Seat."],
+    ] as [string, string][],
+    cta: "Probar en devnet",
+    note: "2 minutos · solo dinero de prueba · pagamos las comisiones de red",
+  },
+  live: {
+    buy: ["Seat comprado", "ALTCMOME-E9 · USDC al escrow"] as [string, string],
+    refund: ["Reembolso pagado", "reglas rotas · 100% devuelto"] as [string, string],
+    settle: ["Reglas cumplidas", "75% trader · 25% plataforma"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "Opiniones",

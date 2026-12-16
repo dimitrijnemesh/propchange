@@ -92,14 +92,27 @@ export const zh: Copy = {
   proto: {
     eyebrow: "立即体验",
     title: "浏览原型",
-    text: "体验可运行的原型：Seat、数据分析、Seat Contract、Seat Market 和交易员后台。使用演示数据——不涉及真实资金。",
+    text: "体验可用的应用：策略、Seat Contract、Seat Market 和交易员面板。策略使用演示数据；一个 Seat 已在 Solana devnet 上用测试资金上线。",
     open: "打开原型",
     give: "提交反馈",
   },
   soon: {
-    eyebrow: "即将推出",
-    title: "Solana 上的 Seat Market",
-    text: "Seat 将成为可以持有、转售和竞价的代币——一个真正的交易人才市场。加入等候名单，抢先体验。",
+    eyebrow: "已在 Solana devnet 上线",
+    title: "Seat Market 已在 Solana 上运行",
+    text: "一个 Seat 是 Solana devnet 上的真实代币。用测试 USDC 获取它，并在链上结算。",
+    steps: [
+      ["占一个 Seat", "一笔交易：USDC 进入托管，Seat 代币进入你的钱包。"],
+      ["遵守规则", "托管将 75% 支付给交易员，25% 支付给平台。"],
+      ["违反规则", "Seat 费用 100% 退还给你。"],
+    ] as [string, string][],
+    cta: "在 devnet 上试用",
+    note: "2 分钟 · 仅测试资金 · 网络费用由我们支付",
+  },
+  live: {
+    buy: ["已购买 Seat", "ALTCMOME-E9 · USDC 进入托管"] as [string, string],
+    refund: ["已退款", "违反规则 · 100% 退还"] as [string, string],
+    settle: ["遵守规则 · 已支付", "75% 交易员 · 25% 平台"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "反馈",

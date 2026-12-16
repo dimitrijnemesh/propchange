@@ -7,7 +7,7 @@ import { Turnstile } from "./turnstile";
 
 type State = { kind: "idle" | "sending" | "ok" | "error"; msg?: string };
 
-export function FeedbackForm({ t, lang, privacyLink }: { t: Copy["feedback"]; lang: Lang; privacyLink: string }) {
+export function FeedbackForm({ t, lang, privacyLink, idPrefix = "fb" }: { t: Copy["feedback"]; lang: Lang; privacyLink: string; idPrefix?: string }) {
   const [rating, setRating] = useState(0);
   const [liked, setLiked] = useState("");
   const [improve, setImprove] = useState("");
@@ -80,8 +80,8 @@ export function FeedbackForm({ t, lang, privacyLink }: { t: Copy["feedback"]; la
         <textarea rows={3} maxLength={2000} value={improve} onChange={(e) => setImprove(e.target.value)} />
       </label>
       <div className="field">
-        <label htmlFor="fb-email">{t.email}</label>
-        <EmailInput id="fb-email" lang={lang} value={email} onChange={setEmail} />
+        <label htmlFor={`${idPrefix}-email`}>{t.email}</label>
+        <EmailInput id={`${idPrefix}-email`} lang={lang} value={email} onChange={setEmail} />
       </div>
       <Turnstile onToken={setToken} lang={lang} resetKey={resetKey} />
       <input className="hp" type="text" tabIndex={-1} autoComplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} name="pc_trap_7f3" />
