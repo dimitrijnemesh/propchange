@@ -125,14 +125,27 @@ export const en = {
   proto: {
     eyebrow: "Try it now",
     title: "Click through the prototype",
-    text: "Explore the working prototype: Seats, analytics, Seat Contracts, the Seat Market and the trader dashboard. It runs on demo data — no real money.",
+    text: "Explore the working app: strategies, Seat Contracts, the Seat Market and the trader dashboard. Strategies run on demo data; one Seat is live on Solana devnet with test money.",
     open: "Open the prototype",
     give: "Give feedback",
   },
   soon: {
-    eyebrow: "Coming next",
-    title: "The Seat Market on Solana",
-    text: "Seats become tokens you can hold, resell and bid on — a real market for trading talent. Join the waitlist to be first when it opens.",
+    eyebrow: "Live on Solana devnet",
+    title: "The Seat Market already runs on Solana",
+    text: "One Seat is a real token on Solana devnet. Take it with test USDC and settle it on-chain.",
+    steps: [
+      ["Take a Seat", "One transaction: USDC into escrow, the Seat token into your wallet."],
+      ["Rules kept", "Escrow pays 75% to the trader and 25% to the platform."],
+      ["Rules broken", "100% of the Seat price goes back to you."],
+    ] as [string, string][],
+    cta: "Try it on devnet",
+    note: "2 minutes · test money only · we pay the network fees",
+  },
+  live: {
+    buy: ["Seat bought", "ALTCMOME-E9 · USDC into escrow"] as [string, string],
+    refund: ["Refund paid", "rules broken · 100% back"] as [string, string],
+    settle: ["Rules kept · paid", "75% trader · 25% platform"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "Feedback",

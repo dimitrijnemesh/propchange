@@ -1,10 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-grotesk", display: "swap" });
+// v2: PropChange's own open-source fonts (same files as propchange.vercel.app). The CSS variable names are kept from v1
+// (--font-inter = body, --font-grotesk = display, --font-mono = mono) so every existing rule picks the new fonts up.
+const inter = localFont({
+  variable: "--font-inter",
+  display: "swap",
+  src: [
+    { path: "./fonts/PCSans-Regular.woff2", weight: "400" },
+    { path: "./fonts/PCSans-Medium.woff2", weight: "500" },
+    { path: "./fonts/PCSans-SemiBold.woff2", weight: "600" },
+    { path: "./fonts/PCSans-Bold.woff2", weight: "700" },
+  ],
+});
+const grotesk = localFont({
+  variable: "--font-grotesk",
+  display: "swap",
+  src: [
+    { path: "./fonts/PCDisplay-Medium.woff2", weight: "500" },
+    { path: "./fonts/PCDisplay-SemiBold.woff2", weight: "600" },
+  ],
+});
+const mono = localFont({
+  variable: "--font-mono",
+  display: "swap",
+  src: [
+    { path: "./fonts/PCMono-Regular.woff2", weight: "400" },
+    { path: "./fonts/PCMono-SemiBold.woff2", weight: "600" },
+  ],
+});
 
 // The landing's own address (used for the social preview image links). On Vercel it is detected automatically;
 // set NEXT_PUBLIC_SITE_URL when you add a custom domain.
@@ -25,7 +50,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", site: "@propchange_io" },
 };
 
-export const viewport: Viewport = { themeColor: "#0A0A0C", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#07081A", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,14 +1,29 @@
 "use client";
 import { useEffect, useState } from "react";
 import { copy, isLang, PROTOTYPE_URL, type Lang } from "@/lib/copy";
-import { FeedbackWidget, openFeedback } from "./feedback-widget";
+import { FeedbackForm } from "./feedback-form";
+import { FeedbackWidget } from "./feedback-widget";
 import { IntroSplash } from "./intro-splash";
 import { LangMenu } from "./lang-menu";
+import { LiveCards } from "./live-cards";
 import { Mark } from "./mark";
 import { WaitlistForm } from "./waitlist-form";
 
 const X_URL = "https://x.com/propchange_io";
 const IG_URL = "https://www.instagram.com/propchange.io";
+const DEVNET_URL = `${PROTOTYPE_URL}/seats/alt-momentum-x#devnet-guide`;
+const ESCROW_URL = "https://explorer.solana.com/address/FMpGes9KgWbSn1oisHyXawiiGcMvZddx6JbcqNDa4HRL?cluster=devnet";
+
+function HeroArt({ live }: { live: (typeof copy)["en"]["live"] }) {
+  return (
+    <div className="hero-art">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-floor" aria-hidden="true" />
+      <img src="/brand/v2/seat-3d-periwinkle.png" alt="" aria-hidden="true" className="hero-seat" width={640} height={640} />
+      <LiveCards t={live} />
+    </div>
+  );
+}
 
 function Concept({ t }: { t: (typeof copy)["en"]["concept"] }) {
   return (
@@ -74,10 +89,15 @@ export function Landing() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    try {
-      localStorage.setItem("pc_lang", lang);
-    } catch {}
   }, [lang]);
+  // save only an explicit choice from the language menu (an effect here would overwrite the saved
+  // language with the initial "en" before it is read, e.g. under React StrictMode)
+  const chooseLang = (l: Lang) => {
+    setLang(l);
+    try {
+      localStorage.setItem("pc_lang", l);
+    } catch {}
+  };
 
   const t = copy[lang];
 
@@ -93,13 +113,12 @@ export function Landing() {
           <nav className="links" aria-label="Main">
             <a href="#how">{t.nav.how}</a>
             <a href="#why">{t.nav.why}</a>
+            <a href="#devnet">Devnet</a>
             <a href="#faq">{t.nav.faq}</a>
-            <button type="button" className="link-btn" onClick={openFeedback}>
-              {t.nav.feedback}
-            </button>
+            <a href="#feedback">{t.nav.feedback}</a>
           </nav>
           <div className="top-actions">
-            <LangMenu lang={lang} onChange={setLang} label={t.nav.language} />
+            <LangMenu lang={lang} onChange={chooseLang} label={t.nav.language} />
             <a href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer" className="btn ghost sm proto-btn">
               {t.nav.proto} ↗
             </a>
@@ -132,7 +151,7 @@ export function Landing() {
                 </a>
               </p>
             </div>
-            <Concept t={t.concept} />
+            <HeroArt live={t.live} />
           </div>
         </section>
 
@@ -167,9 +186,10 @@ export function Landing() {
           <div className="wrap">
             <p className="eyebrow">{t.how.eyebrow}</p>
             <h2>{t.how.title}</h2>
+            <Concept t={t.concept} />
             <ol className="steps">
               {t.how.steps.map(([h, d], i) => (
-                <li key={h} className={i === 1 ? "hl" : ""}>
+                <li key={h} className={i === 1 ? "hl lift" : "lift"}>
                   <span className="n">0{i + 1}</span>
                   <b>{h}</b>
                   <p>{d}</p>
@@ -185,7 +205,7 @@ export function Landing() {
             <h2>{t.why.title}</h2>
             <div className="grid3">
               {t.why.items.map(([h, d], i) => (
-                <div key={h} className={i === 0 || i === 2 ? "card hl" : "card"}>
+                <div key={h} className={i === 0 || i === 2 ? "card hl lift" : "card lift"}>
                   <span className="n">0{i + 1}</span>
                   <b>{h}</b>
                   <p>{d}</p>
@@ -201,7 +221,7 @@ export function Landing() {
             <h2>{t.winwin.title}</h2>
             <div className="grid2">
               {[t.winwin.users, t.winwin.traders].map(([h, d]) => (
-                <div key={h} className="card">
+                <div key={h} className="card lift">
                   <b>{h}</b>
                   <p>{d}</p>
                 </div>
@@ -221,9 +241,9 @@ export function Landing() {
                   <a href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer" className="btn primary">
                     {t.proto.open} ↗
                   </a>
-                  <button type="button" className="btn outline" onClick={openFeedback}>
+                  <a href="#feedback" className="btn outline">
                     {t.proto.give}
-                  </button>
+                  </a>
                 </div>
               </div>
               <a href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer" className="proto-shot" aria-label={t.proto.open}>
@@ -233,15 +253,55 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" id="feedback">
+          <div className="wrap">
+            <div className="fb-panel cta-banner">
+              <div className="cta-grid" aria-hidden="true" />
+              <div className="fb-copy">
+                <p className="eyebrow light">
+                  <span className="dot" />
+                  {t.feedback.eyebrow}
+                </p>
+                <h2>{t.feedback.title}</h2>
+                <p className="lead">{t.feedback.sub}</p>
+                <img src="/brand/v2/chart-periwinkle.png" alt="" className="fb-art hero-item" aria-hidden="true" />
+              </div>
+              <div className="fb-card">
+                <FeedbackForm t={t.feedback} lang={lang} privacyLink={t.footer.privacy} idPrefix="fbs" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec" id="devnet">
           <div className="wrap">
             <div className="soon">
-              <div>
-                <p className="eyebrow">{t.soon.eyebrow}</p>
+              <div className="soon-copy">
+                <p className="eyebrow live">
+                  <span className="dot" />
+                  {t.soon.eyebrow}
+                </p>
                 <h2>{t.soon.title}</h2>
                 <p className="lead">{t.soon.text}</p>
+                <div className="proto-actions">
+                  <a href={DEVNET_URL} target="_blank" rel="noopener noreferrer" className="btn primary">
+                    {t.soon.cta} ↗
+                  </a>
+                  <a href={ESCROW_URL} target="_blank" rel="noopener noreferrer" className="btn outline">
+                    Solana Explorer ↗
+                  </a>
+                </div>
+                <p className="note">{t.soon.note}</p>
               </div>
-              <Mark size={120} className="soon-mark" />
+              <ol className="soon-steps">
+                {t.soon.steps.map(([h, d], i) => (
+                  <li key={h} className={i === 0 ? "s-buy" : i === 1 ? "s-kept" : "s-broken"}>
+                    <span className="n">0{i + 1}</span>
+                    <b>{h}</b>
+                    <p>{d}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -261,10 +321,16 @@ export function Landing() {
         </section>
 
         <section className="sec final">
-          <div className="wrap narrow center">
-            <h2>{t.final.title}</h2>
-            <p className="lead">{t.final.sub}</p>
-            <WaitlistForm t={t.form} lang={lang} source="footer" id="final" privacyLink={t.footer.privacy} />
+          <div className="wrap">
+            <div className="final-panel cta-banner">
+              <div className="cta-grid" aria-hidden="true" />
+              <div className="final-copy">
+                <h2>{t.final.title}</h2>
+                <p className="lead">{t.final.sub}</p>
+                <WaitlistForm t={t.form} lang={lang} source="footer" id="final" privacyLink={t.footer.privacy} />
+              </div>
+              <img src="/brand/v2/seat-3d-periwinkle.png" alt="" className="final-seat hero-seat" aria-hidden="true" width={420} height={420} />
+            </div>
           </div>
         </section>
       </main>

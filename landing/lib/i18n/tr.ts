@@ -92,14 +92,27 @@ export const tr: Copy = {
   proto: {
     eyebrow: "Şimdi dene",
     title: "Prototipi incele",
-    text: "Çalışan prototipi keşfet: Seat'ler, analizler, Seat Contract'lar, Seat Market ve trader paneli. Demo verilerle çalışır — gerçek para yok.",
+    text: "Çalışan uygulamayı keşfet: stratejiler, Seat Contract'lar, Seat Market ve trader paneli. Stratejiler demo verilerle çalışıyor; bir Seat test parasıyla Solana devnet'te zaten canlı.",
     open: "Prototipi aç",
     give: "Geri bildirim ver",
   },
   soon: {
-    eyebrow: "Sırada",
-    title: "Solana'da Seat Market",
-    text: "Seat'ler tutabileceğin, yeniden satabileceğin ve teklif verebileceğin tokenlara dönüşecek — trading yeteneği için gerçek bir piyasa. İlk olmak için listeye katıl.",
+    eyebrow: "Solana devnet'te canlı",
+    title: "Seat Market zaten Solana'da çalışıyor",
+    text: "Bir Seat, Solana devnet'te gerçek bir token. Test USDC ile al ve zincir üstünde kapat.",
+    steps: [
+      ["Bir Seat al", "Tek işlem: USDC escrow'a, Seat token'ı cüzdanına."],
+      ["Kurallara uyuldu", "Escrow trader'a %75, platforma %25 öder."],
+      ["Kurallar çiğnendi", "Seat ücretinin %100'ü sana geri döner."],
+    ] as [string, string][],
+    cta: "Devnet'te dene",
+    note: "2 dakika · yalnızca test parası · ağ ücretlerini biz öderiz",
+  },
+  live: {
+    buy: ["Seat alındı", "ALTCMOME-E9 · USDC escrow'a"] as [string, string],
+    refund: ["İade ödendi", "kurallar çiğnendi · %100 geri"] as [string, string],
+    settle: ["Kurallara uyuldu", "%75 trader · %25 platform"] as [string, string],
+    explorer: "Explorer",
   },
   feedback: {
     eyebrow: "Geri bildirim",
